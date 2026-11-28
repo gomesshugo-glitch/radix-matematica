@@ -6864,6 +6864,10 @@
   .deg-banner-acoes{display:flex;gap:8px;flex-wrap:wrap}
   .deg-banner a.btn,.status-card a.btn{text-decoration:none !important}
   .deg-banner a.btn-primary,.status-card a.btn-primary{color:#fff !important}
+  .exa-sel{padding:8px 10px;border-radius:10px;border:1px solid var(--radix-line,rgba(127,127,127,.35));background:transparent;color:inherit;font:inherit;font-size:13px;max-width:100%}
+  .exa-sel option{color:#111}
+  .exa-barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .stats-grid.exa-6{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .atd-wrap{max-width:1040px;margin:0 auto}
   .atd-link{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--radix-line,rgba(255,255,255,.12));border-radius:14px;margin:0 0 14px;font-size:13.5px;line-height:1.5}
   .atd-link b{word-break:break-all}
@@ -8853,7 +8857,16 @@ async function iniciarSessao() {
     return;
   }
   if (meuPerfil.status === 'bloqueado') {
-    mostrarTelaBloqueado(meuPerfil);
+    // Turma encerrada (28/11/2026): quem tem registro aberto em ex_alunos vê a tela de
+    // encerramento. O corte do acesso é do servidor (status bloqueado); aqui é só a tela.
+    let enc = null;
+    if (meuPerfil.perfil === 'aluno') {
+      try {
+        const { data: ex } = await sb.from('ex_alunos').select('ano').eq('aluno_id', user.id).is('reativado_em', null).order('ano', { ascending: false }).limit(1);
+        enc = (ex && ex[0]) || null;
+      } catch (e) { enc = null; }
+    }
+    if (enc) mostrarTelaTurmaEncerrada(meuPerfil, enc.ano); else mostrarTelaBloqueado(meuPerfil);
     return;
   }
   // Perfil de atendimento (27/11/2026): tela única para liberar a degustação.
@@ -9253,9 +9266,10 @@ function _atdRender() {
       + '<td><div class="atd-acao">' + acao + '</div></td>'
       + '</tr>';
   }).join('');
-  const nM = d.matriculados || 0, nB = d.bloqueados || 0;
-  const aviso = (ATD.busca && (nM || nB))
+  const nM = d.matriculados || 0, nB = d.bloqueados || 0, nX = d.ex_alunos || 0;
+  const aviso = (ATD.busca && (nM || nB || nX))
     ? '<div class="atd-msg info">' + (nM ? nM + (nM === 1 ? ' cadastro com essa busca já é aluno matriculado. ' : ' cadastros com essa busca já são alunos matriculados. ') : '')
+      + (nX ? nX + (nX === 1 ? ' cadastro com essa busca é de ex-aluno, de turma já encerrada. ' : ' cadastros com essa busca são de ex-alunos, de turma já encerrada. ') : '')
       + (nB ? nB + (nB === 1 ? ' cadastro com essa busca está bloqueado. ' : ' cadastros com essa busca estão bloqueados. ') : '') + 'Esses casos ficam com o professor Hugo.</div>'
     : '';
   const vazio = ATD.carregando && !ATD.dados ? 'Carregando…'
@@ -9328,6 +9342,39 @@ function mostrarTelaBloqueado(perfil) {
           Entre em contato com o professor Hugo Gomes para regularizar sua situação.
         </p>
         <button class="btn btn-secondary" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
+      </div>
+    </div>
+  `;
+}
+
+// Tela do ex-aluno (28/11/2026): turma encerrada, convite para o ano seguinte.
+function mostrarTelaTurmaEncerrada(perfil, ano) {
+  document.getElementById('view-login').classList.add('hidden');
+  document.getElementById('view-app').classList.add('hidden');
+  const v = document.getElementById('view-status');
+  v.classList.remove('hidden');
+  const primeiro = String(perfil.nome || '').split(' ')[0];
+  const a = parseInt(ano, 10) || 2026;
+  const zap = DEGUSTACAO.whatsapp
+    ? 'https://wa.me/' + DEGUSTACAO.whatsapp + '?text=' + encodeURIComponent('Olá, Hugo! Fui aluno do Radix em ' + a + ' e quero saber da matrícula ' + (a + 1) + '.')
+    : '';
+  v.innerHTML = `
+    <div class="status-screen">
+      <div class="status-card">
+        <div class="status-ico status-ico-cyan">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h2 class="status-titulo">A turma ${a} foi encerrada, ${_escHtml(primeiro)}</h2>
+        <p class="status-msg">
+          Obrigado por ter estudado com o Radix este ano. O acesso da turma ${a} à plataforma terminou junto com o curso.
+          O seu histórico de estudo continua guardado nesta conta.
+        </p>
+        <p class="status-msg">
+          As matrículas de ${a + 1} estão abertas. Quem continua com a gente volta a entrar por esta mesma conta.
+        </p>
+        <a class="btn btn-primary" href="${DEGUSTACAO.matriculaUrl}">Conhecer o curso ${a + 1}</a>
+        ${zap ? `<a class="btn btn-secondary" style="margin-top:10px" href="${zap}" target="_blank" rel="noopener">Falar com o professor no WhatsApp</a>` : ''}
+        <button class="btn btn-secondary" style="margin-top:10px" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
       </div>
     </div>
   `;
@@ -16838,6 +16885,198 @@ function renderRelatorioProfessor() {
 
 // ========== GERENCIAR ALUNOS (Moderação) ==========
 
+// ====== EX-ALUNOS: alunos de turma encerrada (28/11/2026) ======
+// O registro mora na tabela ex_alunos (só o professor lê tudo; ninguém grava pelo app).
+// Reativar = mudar o status para aprovado; o servidor fecha o registro e avisa o aluno por e-mail.
+const EXA = { ano: 2026, anos: [], dados: null, abertos: null, total: 0, filtro: 'suspensos', turma: '', busca: '', confirmando: null, ocupado: false, msg: null };
+
+// Quem está com o acesso suspenso por turma encerrada. Falha em silêncio: sem a tabela, ninguém é ex-aluno.
+async function _exaAbertos() {
+  try {
+    const { data, error } = await sb.from('ex_alunos').select('aluno_id, reativado_em');
+    if (error) throw error;
+    EXA.abertos = new Set((data || []).filter(r => !r.reativado_em).map(r => r.aluno_id));
+    EXA.total = (data || []).length;
+  } catch (e) { EXA.abertos = new Set(); EXA.total = 0; }
+  return EXA.abertos;
+}
+function _exaEh(id) { return !!(EXA.abertos && EXA.abertos.has(id)); }
+function _exaSit(x) {
+  if (!x.r.reativado_em && x.p.status === 'bloqueado') return { k: 'suspenso', cls: 'expirado', l: 'Acesso suspenso' };
+  return { k: 'reativado', cls: 'matriculado', l: 'Reativado' + (x.r.reativado_em ? ' em ' + _ldgData(x.r.reativado_em) : '') };
+}
+function _exaTurma(id) { const t = turmaPorId(id); return t ? t.nome.split(' — ')[0] : 'Sem turma'; }
+function _exaZap(p, ano) {
+  if (!p.telefone) return '';
+  const primeiro = String(p.nome || '').split(' ')[0];
+  const msg = 'Olá, ' + primeiro + '! Aqui é o Hugo, da Radix Matemática. A turma ' + ano + ' foi encerrada e as matrículas de ' + (ano + 1) + ' estão abertas. Posso te ajudar com alguma dúvida?';
+  return 'https://wa.me/55' + String(p.telefone).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg);
+}
+
+async function renderExAlunos() {
+  state.view = 'ex-alunos';
+  const main = document.getElementById('main-content');
+  const bc = '<div class="breadcrumb"><a onclick="renderHome()">← Início</a> / <a onclick="renderGerenciarAlunos()">Gerenciar Alunos</a> / Ex-alunos</div>';
+  if (!EXA.dados) main.innerHTML = bc + '<p style="color:var(--radix-text-muted);">Carregando ex-alunos…</p>';
+  try {
+    const { data: reg, error } = await sb.from('ex_alunos').select('aluno_id, ano, turma, cronograma, suspenso_em, reativado_em').order('suspenso_em', { ascending: false });
+    if (error) throw error;
+    const ids = (reg || []).map(r => r.aluno_id);
+    let perfis = [];
+    for (let i = 0; i < ids.length; i += 100) {   // em blocos, para a lista de ids caber no endereço da consulta
+      const { data: bloco, error: e2 } = await sb.from('perfis').select(_COLS_PERFIL).in('id', ids.slice(i, i + 100));
+      if (e2) throw e2;
+      perfis = perfis.concat(bloco || []);
+    }
+    const porId = {}; perfis.forEach(p => { porId[p.id] = p; });
+    EXA.dados = (reg || []).map(r => ({ r, p: porId[r.aluno_id] || null })).filter(x => x.p);
+    EXA.anos = [...new Set((reg || []).map(r => r.ano))].sort((a, b) => b - a);
+    if (EXA.anos.length && !EXA.anos.includes(EXA.ano)) EXA.ano = EXA.anos[0];
+    EXA.abertos = new Set((reg || []).filter(r => !r.reativado_em).map(r => r.aluno_id));
+    EXA.total = (reg || []).length;
+    _exaRender();
+  } catch (e) {
+    main.innerHTML = bc + '<p>Não foi possível carregar os ex-alunos: ' + _escHtml((e && e.message) || String(e)) + '</p>';
+  }
+}
+
+function _exaFiltrados() {
+  const termo = _normBusca(EXA.busca || '');
+  return (EXA.dados || []).filter(x => {
+    if (x.r.ano !== EXA.ano) return false;
+    const k = _exaSit(x).k;
+    if (EXA.filtro === 'suspensos' && k !== 'suspenso') return false;
+    if (EXA.filtro === 'reativados' && k !== 'reativado') return false;
+    if (EXA.turma && (EXA.turma === '__sem__' ? !!turmaPorId(x.r.turma) : x.r.turma !== EXA.turma)) return false;
+    if (termo && !_normBusca((x.p.nome || '') + ' ' + (x.p.email || '') + ' ' + (x.p.telefone || '')).includes(termo)) return false;
+    return true;
+  }).sort((a, b) => String(a.p.nome || '').localeCompare(String(b.p.nome || ''), 'pt-BR'));
+}
+
+function _exaRender() {
+  const main = document.getElementById('main-content');
+  if (!main || state.view !== 'ex-alunos') return;
+  const doAno = (EXA.dados || []).filter(x => x.r.ano === EXA.ano);
+  const tot = doAno.length;
+  const susp = doAno.filter(x => _exaSit(x).k === 'suspenso').length;
+  const reat = tot - susp;
+  const mes = 30 * 86400000;
+  const ativosFim = doAno.filter(x => x.p.ultimo_acesso && (new Date(x.r.suspenso_em).getTime() - new Date(x.p.ultimo_acesso).getTime()) <= mes).length;
+  const quando = doAno.length ? _ldgData(doAno.map(x => x.r.suspenso_em).sort()[0]) : '';
+  const lista = _exaFiltrados();
+
+  const tile = (v, l, cls) => '<div class="rvp-tile ' + (cls || '') + '"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>';
+  const chip = (id, label, qtd) => '<button class="qbk-chip' + (EXA.filtro === id ? ' active' : '') + '" onclick="EXA.filtro=\'' + id + '\';EXA.confirmando=null;_exaRender()">' + label + ' <span class="qbk-chip-count">' + qtd + '</span></button>';
+  const turmasIds = [...new Set(doAno.map(x => turmaPorId(x.r.turma) ? x.r.turma : '__sem__'))].sort();
+  const selTurma = '<select class="exa-sel" aria-label="Filtrar por turma" onchange="EXA.turma=this.value;EXA.confirmando=null;_exaRender()">'
+    + '<option value="">Todas as turmas</option>'
+    + turmasIds.map(id => '<option value="' + id + '"' + (EXA.turma === id ? ' selected' : '') + '>' + (id === '__sem__' ? 'Sem turma' : _exaTurma(id)) + '</option>').join('')
+    + '</select>';
+  const selAno = EXA.anos.length > 1
+    ? '<select class="exa-sel" aria-label="Ano da turma" onchange="EXA.ano=parseInt(this.value,10);EXA.confirmando=null;_exaRender()">' + EXA.anos.map(a => '<option value="' + a + '"' + (a === EXA.ano ? ' selected' : '') + '>Turma ' + a + '</option>').join('') + '</select>'
+    : '';
+
+  const linhas = lista.map(x => {
+    const p = x.p, s = _exaSit(x), zap = _exaZap(p, x.r.ano);
+    const primeiro = _escHtml(String(p.nome || '').split(' ')[0] || 'este aluno');
+    let acao;
+    if (s.k !== 'suspenso') {
+      acao = '<small>já tem acesso</small>';
+    } else if (EXA.confirmando === p.id) {
+      acao = '<small>Reativar ' + primeiro + '? O acesso completo volta na hora e sai o e-mail de acesso liberado.</small>'
+        + '<button type="button" class="btn btn-primary"' + (EXA.ocupado ? ' disabled' : '') + ' onclick="_exaConfirmar(\'' + p.id + '\')">' + (EXA.ocupado ? 'Reativando…' : 'Confirmar') + '</button>'
+        + '<button type="button" class="btn btn-secondary"' + (EXA.ocupado ? ' disabled' : '') + ' onclick="EXA.confirmando=null;_exaRender()">Cancelar</button>';
+    } else {
+      acao = '<button type="button" class="btn btn-secondary" onclick="EXA.confirmando=\'' + p.id + '\';EXA.msg=null;_exaRender()">Reativar</button>';
+    }
+    return '<tr>'
+      + '<td><strong style="display:block;">' + _escHtml(p.nome || '') + '</strong><span style="font-size:11.5px;color:var(--radix-text-muted);">' + _escHtml(p.email || '') + '</span></td>'
+      + '<td style="white-space:nowrap;">' + (zap ? '<a href="' + zap + '" target="_blank" rel="noopener" style="color:var(--radix-success);text-decoration:none;font-weight:600;">' + String(p.telefone).replace(/^(\d{2})(\d{4,5})(\d{4}).*/, '($1) $2-$3') + '</a>' : '<span style="color:var(--radix-text-muted);">sem WhatsApp</span>') + '</td>'
+      + '<td style="white-space:nowrap;">' + _exaTurma(x.r.turma) + '</td>'
+      + '<td style="white-space:nowrap;">' + _ldgRel(p.ultimo_acesso) + '</td>'
+      + '<td><span class="ldg-sit ' + s.cls + '">' + s.l + '</span></td>'
+      + '<td><div class="atd-acao">' + acao + '</div></td>'
+      + '</tr>';
+  }).join('');
+
+  const msg = EXA.msg ? '<div class="atd-msg ' + EXA.msg.tipo + '" role="status">' + _escHtml(EXA.msg.txt) + '</div>' : '';
+  main.innerHTML =
+    '<div class="breadcrumb"><a onclick="renderHome()">← Início</a> / <a onclick="renderGerenciarAlunos()">Gerenciar Alunos</a> / Ex-alunos</div>' +
+    '<h2 class="section-title"><span class="section-title-accent"></span>Ex-alunos ' + EXA.ano + '</h2>' +
+    '<div class="tagline-bar">Alunos da turma ' + EXA.ano + (quando ? ', encerrada em ' + quando : '') + '. O acesso à plataforma está suspenso e os dados de estudo de cada um continuam guardados. Reativar devolve o acesso completo na mesma conta.</div>' +
+    '<div class="rvp-tiles">' +
+      tile(tot, 'ex-alunos da turma ' + EXA.ano) +
+      tile(susp, 'com acesso suspenso', 'warn') +
+      tile(reat, 'reativados', 'ok') +
+      tile(ativosFim + ' <small>de ' + tot + '</small>', 'usaram a plataforma no último mês da turma') +
+    '</div>' + msg +
+    '<div class="exa-barra">' +
+      '<div class="qbk-chips" style="margin:0;">' + chip('suspensos', 'Suspensos', susp) + chip('reativados', 'Reativados', reat) + chip('todos', 'Todos', tot) + '</div>' +
+      selAno + selTurma +
+      '<div class="qbk-busca-wrap" style="flex:1;min-width:220px;margin:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>' +
+        '<input type="text" class="qbk-busca" placeholder="Buscar por nome, e-mail ou WhatsApp" value="' + String(EXA.busca || '').replace(/"/g, '&quot;') + '" oninput="EXA.busca=this.value;EXA.confirmando=null;clearTimeout(EXA._t);EXA._t=setTimeout(_exaRender,180)"></div>' +
+      '<button class="btn btn-secondary" style="padding:8px 14px;font-size:12.5px;" onclick="_exaExportar()"' + (lista.length ? '' : ' disabled') + '>Exportar planilha</button>' +
+      '<button class="btn btn-secondary" style="padding:8px 14px;font-size:12.5px;" onclick="renderExAlunos()">Atualizar</button>' +
+    '</div>' +
+    (tot === 0
+      ? '<div class="ldg-empty">Nenhum ex-aluno registrado.</div>'
+      : (lista.length === 0
+        ? '<div class="ldg-empty">Nenhum ex-aluno neste filtro.</div>'
+        : '<p style="font-size:12.5px;color:var(--radix-text-muted);margin:0 2px 8px;">' + lista.length + (lista.length === 1 ? ' ex-aluno na lista' : ' ex-alunos na lista') + '</p>' +
+          '<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="v3-table v3-table-alunos ldg-table atd-tab"><thead><tr>' +
+          '<th>Aluno</th><th>WhatsApp</th><th>Turma</th><th>Último acesso</th><th>Situação</th><th style="text-align:right;">Ação</th>' +
+          '</tr></thead><tbody>' + linhas + '</tbody></table></div>')) +
+    '<p class="atd-nota">Para corrigir o WhatsApp ou o CPF de um ex-aluno, busque o nome em Gerenciar Alunos e use Editar. As telas de métricas e relatórios mostram só quem está com o acesso ativo.</p>';
+  const inp = main.querySelector('.qbk-busca');
+  if (inp && EXA.busca) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+
+async function _exaConfirmar(id) {
+  if (EXA.ocupado) return;
+  const x = (EXA.dados || []).find(d => d.p.id === id);
+  if (!x) return;
+  const nome = x.p.nome || 'O aluno';
+  EXA.ocupado = true; EXA.msg = null; _exaRender();
+  try {
+    const { data, error } = await sb.from('perfis').update({ status: 'aprovado' }).eq('id', id).select('id');
+    if (error) throw error;
+    if (!data || !data.length) throw new Error('o servidor não aceitou a alteração.');
+    const env = await _avisoAprovacaoSaiu(id);
+    EXA.msg = env.ok
+      ? { tipo: 'ok', txt: nome + ' voltou a ter acesso completo e foi avisado por e-mail' + (x.p.email ? ' em ' + x.p.email : '') + '.' }
+      : { tipo: 'info', txt: _avisoFalhou(nome, env.motivo) };
+  } catch (e) {
+    const m = String((e && e.message) || e);
+    EXA.msg = { tipo: 'erro', txt: /chk_aluno_telefone/.test(m)
+      ? 'Não deu para reativar ' + nome + ': o cadastro está sem WhatsApp válido. Corrija o número em Gerenciar Alunos (Editar) e reative de novo.'
+      : /chk_perfis_cpf_fmt/.test(m)
+        ? 'Não deu para reativar ' + nome + ': o CPF do cadastro está incompleto. Corrija em Gerenciar Alunos (Editar) e reative de novo.'
+        : 'Não deu para reativar ' + nome + ': ' + m };
+  }
+  EXA.ocupado = false; EXA.confirmando = null;
+  await renderExAlunos();
+}
+
+function _exaExportar() {
+  const lista = _exaFiltrados();
+  if (!lista.length) return;
+  const esc = v => { const s = String(v == null ? '' : v); return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const dt = iso => { if (!iso) return ''; try { return new Date(iso).toLocaleString('pt-BR'); } catch (e) { return String(iso); } };
+  const tel = t => t ? String(t).replace(/^(\d{2})(\d{4,5})(\d{4}).*/, '($1) $2-$3') : '';
+  const header = ['Nome', 'E-mail', 'WhatsApp', 'Turma', 'Cadastro', 'Último acesso', 'Acesso suspenso em', 'Situação', 'Reativado em'];
+  const linhas = lista.map(x => [x.p.nome || '', x.p.email || '', tel(x.p.telefone), turmaPorId(x.r.turma) ? turmaPorId(x.r.turma).nome : 'Sem turma',
+    dt(x.p.criado_em), dt(x.p.ultimo_acesso), dt(x.r.suspenso_em), _exaSit(x).k === 'suspenso' ? 'Acesso suspenso' : 'Reativado', dt(x.r.reativado_em)]);
+  const csv = [header, ...linhas].map(l => l.map(esc).join(';')).join('\r\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ex_alunos_' + EXA.ano + '_' + new Date().toISOString().slice(0, 10).replace(/-/g, '_') + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+}
+
 // ====== DEGUSTAÇÃO: tela de leads do professor ======
 // Lista todo mundo que passou pela degustação (degustacao_inicio preenchido),
 // inclusive quem já foi matriculado ou bloqueado, para medir a conversão.
@@ -16845,7 +17084,7 @@ const LDG = { filtro: 'todos', busca: '', aberto: null, dados: null };
 
 function _ldgSituacao(p) {
   if (p.status === 'aprovado') return { k: 'matriculado', l: 'Matriculado' };
-  if (p.status === 'bloqueado') return { k: 'bloqueado', l: 'Bloqueado' };
+  if (p.status === 'bloqueado') return _exaEh(p.id) ? { k: 'matriculado', l: 'Ex-aluno ' + EXA.ano } : { k: 'bloqueado', l: 'Bloqueado' };
   const ate = p.degustacao_ate ? new Date(p.degustacao_ate) : null;
   if (!ate) return { k: 'expirado', l: 'Sem prazo' };
   const dif = (ate.getTime() - Date.now()) / 86400000;
@@ -16883,6 +17122,7 @@ async function renderLeadsDegustacao() {
   const bc = '<div class="breadcrumb"><a onclick="renderHome()">← Início</a> / <a onclick="renderGerenciarAlunos()">Gerenciar Alunos</a> / Degustação</div>';
   main.innerHTML = bc + '<p style="color:var(--radix-text-muted);">Carregando leads…</p>';
   try {
+    await _exaAbertos();
     const { data: perfis, error } = await sb.from('perfis').select(_COLS_PERFIL)
       .not('degustacao_inicio', 'is', null).order('degustacao_inicio', { ascending: false });
     if (error) throw error;
@@ -17098,6 +17338,7 @@ async function renderGerenciarAlunos() {
 
   // Cacheia em memória pra não refetchar a cada busca/seleção
   state._alunoListaAtual = perfis;
+  await _exaAbertos();   // quem está suspenso por turma encerrada (lista própria em Ex-alunos)
   if (state._alunoSel === undefined) state._alunoSel = new Set();
   if (state._alunoBusca === undefined) state._alunoBusca = '';
   if (state._alunoTurmaFiltro === undefined) state._alunoTurmaFiltro = '';
@@ -17105,7 +17346,8 @@ async function renderGerenciarAlunos() {
   const totalGeral = perfis.length;
   const pendentesT  = perfis.filter(p => p.status === 'pendente').length;
   const aprovadosT  = perfis.filter(p => p.status === 'aprovado').length;
-  const bloqueadosT = perfis.filter(p => p.status === 'bloqueado').length;
+  const bloqueadosT = perfis.filter(p => p.status === 'bloqueado' && !_exaEh(p.id)).length;
+  const exAlunosT   = perfis.filter(p => p.status === 'bloqueado' && _exaEh(p.id)).length;
   const degustT     = perfis.filter(p => p.status === 'degustacao').length;
   const semTurmaT   = perfis.filter(p => p.perfil === 'aluno' && !turmaPorId(p.turma)).length;
 
@@ -17113,10 +17355,11 @@ async function renderGerenciarAlunos() {
     <div class="breadcrumb"><a onclick="renderHome()">← Início</a> / Gerenciar Alunos</div>
     <h2 class="section-title"><span class="section-title-accent"></span><span class="st-ico warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Gerenciar Alunos</h2>
 
-    <div class="stats-grid">
+    <div class="stats-grid${EXA.total > 0 ? ' exa-6' : ''}">
       <div class="stat-card"><div class="label">Pendentes</div><div class="value" style="color:#E65100;">${pendentesT}</div></div>
       <div class="stat-card"><div class="label">Aprovados</div><div class="value" style="color:#16A34A;">${aprovadosT}</div></div>
       <div class="stat-card"><div class="label">Bloqueados</div><div class="value" style="color:var(--radix-red);">${bloqueadosT}</div></div>
+      ${EXA.total > 0 ? `<div class="stat-card" style="cursor:pointer;" onclick="renderExAlunos()" title="Alunos de turma encerrada, com o acesso suspenso"><div class="label">Ex-alunos ${EXA.ano}</div><div class="value">${exAlunosT}</div><div class="sub">ver lista →</div></div>` : ''}
       <div class="stat-card" style="cursor:pointer;" onclick="renderLeadsDegustacao()" title="Leads da degustação"><div class="label">Degustação</div><div class="value" style="color:var(--radix-cyan,#0052D6);">${degustT}</div><div class="sub">ver leads →</div></div>
       <div class="stat-card"><div class="label">Total</div><div class="value">${totalGeral}</div></div>
     </div>
@@ -17195,7 +17438,8 @@ function filtrarAlunos() {
 
   const pendentes  = filtrados.filter(p => p.status === 'pendente');
   const aprovados  = filtrados.filter(p => p.status === 'aprovado');
-  const bloqueados = filtrados.filter(p => p.status === 'bloqueado');
+  const bloqueados = filtrados.filter(p => p.status === 'bloqueado' && !_exaEh(p.id));
+  const exAlunos   = filtrados.filter(p => p.status === 'bloqueado' && _exaEh(p.id));
   const degust     = filtrados.filter(p => p.status === 'degustacao').sort((a, b) => String(b.degustacao_ate || '').localeCompare(String(a.degustacao_ate || '')));
 
   // Atualiza batch toolbar
@@ -17266,6 +17510,11 @@ function filtrarAlunos() {
     ${bloqueados.length > 0 ? `
       <h3 class="section-title"><span class="section-title-accent"></span>🚫 Bloqueados (${bloqueados.length})</h3>
       ${renderListaAlunos(bloqueados, 'bloqueado')}
+    ` : ''}
+
+    ${exAlunos.length > 0 ? `
+      <h3 class="section-title"><span class="section-title-accent"></span>Ex-alunos ${EXA.ano} (${exAlunos.length}) <small style="font-weight:400;font-size:12px;color:var(--radix-gray-light)">turma encerrada, acesso suspenso · <a onclick="renderExAlunos()" style="cursor:pointer;text-decoration:underline;">abrir a lista de ex-alunos</a></small></h3>
+      ${termo ? renderListaAlunos(exAlunos, 'bloqueado') : '<p style="color:var(--radix-gray-light);font-size:13px;">Busque pelo nome para editar ou reativar um ex-aluno aqui, ou abra a lista de ex-alunos.</p>'}
     ` : ''}
   `;
 }
