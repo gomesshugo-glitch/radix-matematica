@@ -7056,6 +7056,108 @@ body .mk-tab.on, body .mk-tab.active, body.theme-light .mk-tab.on, body.theme-li
 @media (max-width: 1200px) { .mk-h1.id27-h1 { font-size: 46px !important; } .mk-h1.id27-h1 span { font-size: 24px; } .id27-trilha { margin-top: 36px; } }
 </style>
 <script>window.ID27 = { decorNext: '<div class="id27-next-decor" aria-hidden="true"><svg viewBox="0 0 300 120"><polyline points="10,104 84,88 158,66 214,44" fill="none" stroke="var(--id27-linha)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><line x1="214" y1="44" x2="262" y2="30" stroke="var(--id27-linha)" stroke-width="2.4" stroke-dasharray="2.4 9" stroke-linecap="round"></line><circle cx="10" cy="104" r="7" fill="var(--id27-bola)"></circle><circle cx="84" cy="88" r="7" fill="var(--id27-bola)"></circle><circle cx="158" cy="66" r="7" fill="var(--id27-bola)"></circle><circle cx="214" cy="44" r="7" fill="var(--id27-bola)"></circle></svg><span class="id27-sym id27-auto"></span></div>' };</script>
+<style id="rx-passos">
+/* ===== RESOLUÇÃO PASSO A PASSO (29/11/2026): o componente do teste aprovado, nas cores do app ===== */
+.rp{--rp-bg:var(--radix-bg,#0A1440);--rp-bg2:var(--radix-bg-2,#0E1B52);--rp-sf:var(--radix-surface,#121F58);--rp-line:rgba(255,255,255,.09);--rp-border:rgba(255,255,255,.2);
+  --rp-text:var(--radix-text,#EEF3F7);--rp-text2:var(--radix-text-2,#C9D3E6);--rp-muted:var(--radix-text-muted,#93A3C4);
+  --rp-blue:#2F7BFF;--rp-blue-ink:#9CC0FF;--rp-blue-soft:rgba(47,123,255,.16);
+  --rp-ok:#34D399;--rp-ok-soft:rgba(52,211,153,.13);--rp-ok-line:rgba(52,211,153,.55);--rp-on-ok:#06231A;
+  --rp-warn:#FBBF24;--rp-warn-solid:#FBBF24;--rp-warn-soft:rgba(251,191,36,.14);--rp-warn-line:rgba(251,191,36,.55);--rp-on-warn:#2A1A00;
+  display:flex;flex-direction:column;gap:14px;margin-top:10px;padding:18px 16px;background:var(--rp-bg);border:1px solid var(--rp-line);border-radius:12px;
+  color:var(--rp-text);font-size:15px;line-height:1.6;text-align:left;min-width:0;max-width:100%;white-space:normal}
+body.theme-light .rp{--rp-line:rgba(10,20,64,.09);--rp-border:rgba(10,20,64,.17);--rp-blue:#0064FF;--rp-blue-ink:#0052D6;--rp-blue-soft:rgba(0,100,255,.08);
+  --rp-ok:#0B7A55;--rp-ok-soft:rgba(16,185,129,.12);--rp-ok-line:rgba(11,122,85,.55);--rp-on-ok:#FFFFFF;
+  --rp-warn:#9A5B00;--rp-warn-solid:#B46900;--rp-warn-soft:rgba(251,191,36,.20);--rp-warn-line:rgba(180,105,0,.55);--rp-on-warn:#FFFFFF}
+[data-expl]:has(> .rp){display:block}
+.explicacao strong:has(+ [data-expl] > .rp){display:none}
+.rp p,.rp h2,.rp h3,.rp ol,.rp ul{margin:0}
+.explicacao .rp strong,.rp strong{color:inherit !important}
+.rp .rp-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--rp-muted)}
+.rp .rp-top{display:flex;flex-direction:column;gap:6px}
+.rp .rp-h2{margin:2px 0 0;font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.01em;color:var(--rp-text) !important;text-wrap:balance}
+.rp .rp-quer{color:var(--rp-text2)}
+.rp .rp-como{font-size:13.5px;color:var(--rp-muted)}
+.rp .rp-trilha{list-style:none;margin:6px 0 0;padding:0;display:flex}
+.rp .rp-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;text-align:center}
+.rp .rp-t::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--rp-border)}
+.rp .rp-t:first-child::before{display:none}
+.rp .rp-t.ok::before,.rp .rp-t.no::before,.rp .rp-t.vista::before,.rp .rp-t.atual::before{background:var(--rp-blue)}
+.rp .rp-t-n{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--rp-bg);border:2px solid var(--rp-border);color:var(--rp-muted)}
+.rp .rp-t.atual .rp-t-n{border-color:var(--rp-blue);color:var(--rp-blue-ink);background:var(--rp-sf)}
+.rp .rp-t.vista .rp-t-n{border-color:var(--rp-blue);color:var(--rp-blue-ink)}
+.rp .rp-t.ok .rp-t-n{background:var(--rp-ok);border-color:var(--rp-ok);color:var(--rp-on-ok)}
+.rp .rp-t.no .rp-t-n{background:var(--rp-warn-solid);border-color:var(--rp-warn-solid);color:var(--rp-on-warn)}
+.rp .rp-t-nome{font-size:11.5px;line-height:1.25;color:var(--rp-muted);padding:0 3px;overflow-wrap:anywhere}
+.rp .rp-t.atual .rp-t-nome,.rp .rp-t.ok .rp-t-nome,.rp .rp-t.no .rp-t-nome,.rp .rp-t.vista .rp-t-nome{color:var(--rp-text2)}
+.rp .rp-passos{list-style:none;margin:6px 0 0;padding:0}
+.rp .rp-ps{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;position:relative;padding-bottom:20px}
+.rp .rp-ps::before{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--rp-border)}
+.rp .rp-ps:last-child{padding-bottom:0}
+.rp .rp-ps:last-child::before{display:none}
+.rp .rp-ps-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--rp-sf);border:2px solid var(--rp-border);color:var(--rp-muted)}
+.rp .rp-ps.atual .rp-ps-n,.rp .rp-ps.vista .rp-ps-n{border-color:var(--rp-blue);color:var(--rp-blue-ink)}
+.rp .rp-ps.ok .rp-ps-n{background:var(--rp-ok);border-color:var(--rp-ok);color:var(--rp-on-ok)}
+.rp .rp-ps.no .rp-ps-n{background:var(--rp-warn-solid);border-color:var(--rp-warn-solid);color:var(--rp-on-warn)}
+.rp .rp-ps-c{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:3px}
+.rp .rp-h3{margin:0;font-size:16px;line-height:1.3;font-weight:700;letter-spacing:0;color:var(--rp-text) !important}
+.rp .rp-ps.fechada .rp-h3{color:var(--rp-muted) !important;font-weight:600}
+.rp .rp-espera{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--rp-muted)}
+.rp .rp-enq{background:var(--rp-sf);border:1px solid var(--rp-line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rp .rp-enq-p{font-weight:600;line-height:1.45;color:var(--rp-text)}
+.rp .rp-enq-ops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.rp .rp-op{min-height:50px;min-width:0;width:auto;margin:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--rp-border);background:transparent;color:var(--rp-text);
+  font:inherit;font-size:14.5px;font-weight:600;line-height:1.35;letter-spacing:normal;text-transform:none;box-shadow:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.rp .rp-op:hover:not([disabled]){border-color:var(--rp-blue);background:var(--rp-blue-soft)}
+.rp .rp-op[disabled]{cursor:default;opacity:1}
+.rp .rp-op:focus-visible,.rp .rp-link:focus-visible{outline:3px solid var(--rp-blue);outline-offset:2px}
+.rp .rp-ic{flex:none;display:grid;place-items:center}
+.rp .rp-op.certa{border-color:var(--rp-ok-line);background:var(--rp-ok-soft)}
+.rp .rp-op.certa .rp-ic{color:var(--rp-ok)}
+.rp .rp-op.errou{border-color:var(--rp-warn-line);background:var(--rp-warn-soft)}
+.rp .rp-op.errou .rp-ic{color:var(--rp-warn)}
+.rp .rp-op.resto{color:var(--rp-muted)}
+.rp .rp-fb{font-size:14.5px;color:var(--rp-text2);outline:none}
+.rp .rp-fb b{font-weight:700}
+.rp .rp-fb.ok b{color:var(--rp-ok)}
+.rp .rp-fb.no b{color:var(--rp-warn)}
+.rp .rp-trecho{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rp .rp-trecho-k{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--rp-blue-ink)}
+.rp .rp-p{color:var(--rp-text)}
+.rp .rp-conta{display:block;max-width:100%;padding:8px 12px;border-radius:8px;background:var(--rp-sf);border:1px solid var(--rp-line);overflow-x:auto;overflow-y:hidden;color:var(--rp-text)}
+.rp .rp-fecho{background:var(--rp-sf);border:1px solid var(--rp-line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;outline:none}
+.rp .rp-resp{font-size:17px;font-weight:800;color:var(--rp-text)}
+.rp .rp-k{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--rp-muted)}
+.rp .rp-arm{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--rp-text2);font-size:14px;list-style:disc}
+.rp .rp-mapa{background:var(--rp-sf);border:1px solid var(--rp-line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.rp .rp-mapa-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rp .rp-mapa-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--rp-line)}
+.rp .rp-mapa-l li:first-child{border-top:0}
+.rp .rp-m-nome{font-weight:600;min-width:0;color:var(--rp-text)}
+.rp .rp-m-as{grid-column:1 / -1;font-size:13px;color:var(--rp-muted)}
+.rp .rp-tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.rp .rp-tag.ok{background:var(--rp-ok-soft);color:var(--rp-ok)}
+.rp .rp-tag.no{background:var(--rp-warn-soft);color:var(--rp-warn)}
+.rp .rp-tag.nd{background:var(--rp-bg2);color:var(--rp-muted)}
+.rp .rp-diag{font-weight:600;color:var(--rp-text)}
+.rp .rp-link{align-self:flex-start;width:auto;min-height:0;margin:0;padding:4px 0;background:none;border:0;box-shadow:none;color:var(--rp-blue-ink);
+  font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rp .katex{color:inherit}
+.rp{container-type:inline-size}
+/* componente estreito (modal no celular): a trilha fica só com os números; os nomes estão na lista dos passos */
+@container (max-width:250px){ .rp .rp-t-nome{display:none} }
+@media (max-width:480px){
+  .rp{padding:14px 10px}
+  .rp .rp-enq-ops{grid-template-columns:minmax(0,1fr)}
+  .rp .rp-ps{grid-template-columns:26px minmax(0,1fr);column-gap:10px}
+  .rp .rp-ps-n{width:26px;height:26px;font-size:12px}
+  .rp .rp-ps::before{left:12px;top:28px}
+  .rp .rp-enq,.rp .rp-fecho,.rp .rp-mapa{padding-left:12px;padding-right:12px}
+  /* no celular, menos margem nas caixas em volta do componente (só quando ele está lá) */
+  .explicacao:has(.rp),.qbk-card-expanded .explicacao:has(.rp){padding-left:10px !important;padding-right:10px !important}
+  #modal-caderno-questao .modal:has(.rp){padding-left:14px !important;padding-right:14px !important}
+}
+</style>
 </head>
 <body>
 <script>try { if (localStorage.getItem('radix-theme') !== 'dark') { document.body.classList.add('theme-light'); var _m = document.querySelector('meta[name="theme-color"]'); if (_m) _m.setAttribute('content', '#EEF3F7'); } } catch (e) {}</script>
@@ -8057,13 +8159,232 @@ function formatarResolucao(texto) {
   s = s.replace(/\u0002/g, () => '$');
   return formatarEnunciado(s);
 }
-function _htmlExplicacao(q) {
+// ====== RESOLUÇÃO PASSO A PASSO (29/11/2026) ======
+// Questão com passos publicados (tabela questao_passos) mostra a resolução em passos, no formato
+// aprovado pelo professor: cada passo abre com uma pergunta de duas opções; o retorno aparece na
+// hora (a opção certa vem no próprio conteúdo) e a resposta vai para o servidor pela FILA
+// (fn_responder_passo, com op_id: reenvio não duplica). Sem passos, ou se a consulta falhar ou passar
+// de 5 s sem resposta, fica a resolução comentada de sempre, sem aviso na tela. Cada desenho do componente é uma instância
+// própria (data-rp), com estado próprio: a mesma questão aberta em dois lugares da tela (lista do
+// resultado e modal por cima) não mexe uma na outra. Ao voltar à questão, os passos começam do zero.
+const PASSOS = {
+  mapa: {},        // questao_id -> conteudo publicado
+  feito: {},       // questao_id -> { p: consulta em andamento (ou null), em: quando consultou }
+  estado: {},      // instância -> { qid, c, correta, marcada, respostas: [], tudo: false, criado }
+  seq: 0,
+  VALIDADE_MS: 30 * 60 * 1000,   // passos publicados com a aba aberta aparecem em até 30 min
+  LIMITE_MS: 5000,               // consulta dos passos sem resposta em 5 s é abandonada: a tela segue com a resolução comentada
+  IC: {
+    ok: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    no: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    lock: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+  },
+  limpar() { this.mapa = {}; this.feito = {}; this.estado = {}; },
+  valido(c) {
+    return !!(c && Array.isArray(c.passos) && c.passos.length >= 1 && c.passos.length <= 6 && c.passos.every(p => p && p.pergunta
+      && Array.isArray(p.pergunta.opcoes) && p.pergunta.opcoes.length === 2 && (p.pergunta.certa === 0 || p.pergunta.certa === 1)));
+  },
+  // a questão ainda precisa da consulta (nunca consultada, consulta em andamento ou vencida)?
+  falta(q) {
+    const f = q && this.feito[q.id];
+    return !!q && (!f || !!f.p || Date.now() - f.em > this.VALIDADE_MS);
+  },
+  // Busca os passos publicados dos ids (em blocos de 300). Erro ou consulta sem resposta em
+  // LIMITE_MS vira "sem passos", sem aviso: quem espera (garantirExplicacoes) nunca fica preso.
+  // A questão volta a ser consultada na próxima tela que mostrar a resolução.
+  async carregar(ids) {
+    const agora = Date.now();
+    const unicos = [...new Set((ids || []).filter(id => id != null))];
+    const novos = unicos.filter(id => { const f = this.feito[id]; return !f || (!f.p && agora - f.em > this.VALIDADE_MS); });
+    for (let i = 0; i < novos.length; i += 300) {
+      const bloco = novos.slice(i, i + 300);
+      const p = Promise.resolve().then(() => this._buscar(bloco));
+      bloco.forEach(id => { this.feito[id] = { p, em: 0 }; });
+    }
+    const esperar = new Set();
+    unicos.forEach(id => { const f = this.feito[id]; if (f && f.p) esperar.add(f.p); });
+    await Promise.all([...esperar]);
+  },
+  async _buscar(bloco) {
+    let relogio = null, ctl = null;
+    try {
+      let consulta = sb.from('questao_passos').select('questao_id, conteudo').eq('status', 'publicado').in('questao_id', bloco);
+      // quando a biblioteca permite, a consulta abandonada também é cancelada na rede
+      try { if (typeof AbortController === 'function' && consulta && typeof consulta.abortSignal === 'function') { ctl = new AbortController(); consulta = consulta.abortSignal(ctl.signal); } } catch (e) { ctl = null; }
+      const limite = new Promise((ok, falha) => { relogio = setTimeout(() => { try { if (ctl) ctl.abort(); } catch (e) {} falha(new Error('consulta dos passos sem resposta em ' + (this.LIMITE_MS / 1000) + ' s')); }, this.LIMITE_MS); });
+      // passado o limite, os passos que chegarem depois são ignorados (não mudam a tela já mostrada)
+      const { data, error } = await Promise.race([consulta, limite]);
+      if (error) throw error;
+      const vieram = {};
+      (data || []).forEach(r => { if (r && this.valido(r.conteudo)) { this.mapa[r.questao_id] = r.conteudo; vieram[r.questao_id] = true; } });
+      const em = Date.now();
+      bloco.forEach(id => { if (!vieram[id]) delete this.mapa[id]; this.feito[id] = { p: null, em }; });
+    } catch (e) {
+      console.warn('[passos]', (e && e.message) || e);
+      bloco.forEach(id => { delete this.feito[id]; });
+    } finally {
+      clearTimeout(relogio);
+    }
+  },
+  lerMarcada(el) {
+    const v = el ? el.getAttribute('data-rp-m') : null;
+    return v != null && /^\d+$/.test(v) ? Number(v) : null;
+  },
+  // texto do conteúdo (markdown leve + $...$) pelo mesmo formatador das resoluções;
+  // o espaço de milhar ("1 800") vira espaço sem quebra, só fora das fórmulas
+  txt(s) {
+    let t = String(s == null ? '' : s).replace(/\b(R|US|U)\$/g, (m, p) => p + '\u0002');
+    t = t.split(/(\$[^$]*\$)/).map((parte, i) => i % 2 ? parte : parte.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00A0')).join('');
+    return formatarResolucao(t.replace(/\u0002/g, '$'));
+  },
+  conta(s) { return formatarResolucao('$\\displaystyle ' + String(s == null ? '' : s) + '$'); },
+  html(q, marcada) {
+    const c = q && this.mapa[q.id];
+    if (!c) return '';
+    this._podar();
+    const inst = 'rp' + (++this.seq);
+    this.estado[inst] = { qid: q.id, c, correta: q.correta, marcada: (typeof marcada === 'number' && marcada >= 0) ? marcada : null, respostas: [], tudo: false, criado: Date.now() };
+    return this.desenhar(inst);
+  },
+  _podar() {
+    const ks = Object.keys(this.estado);
+    if (ks.length < 200) return;
+    const velho = Date.now() - 60000;
+    ks.forEach(k => { if (this.estado[k].criado < velho && !document.querySelector('[data-rp="' + k + '"]')) delete this.estado[k]; });
+  },
+  _situacao(st, i) {
+    const r = st.respostas[i];
+    if (r !== undefined) return r === st.c.passos[i].pergunta.certa ? 'ok' : 'no';
+    if (st.tudo) return 'vista';
+    return (i === 0 || st.respostas[i - 1] !== undefined) ? 'atual' : 'fechada';
+  },
+  _trecho(p) {
+    return '<div class="rp-trecho"><p class="rp-trecho-k">Na questão</p>' + (Array.isArray(p.resolucao) ? p.resolucao : []).map(b => (b && b.conta !== undefined)
+      ? '<div class="rp-conta">' + this.conta(b.conta) + '</div>'
+      : '<p class="rp-p">' + this.txt(b && b.texto) + '</p>').join('') + '</div>';
+  },
+  _passo(st, p, i) {
+    const n = st.c.passos.length, e = this._situacao(st, i), r = st.respostas[i], IC = this.IC;
+    const marca = e === 'ok' ? IC.ok : e === 'no' ? IC.no : String(i + 1);
+    let corpo = '';
+    if (e === 'fechada') {
+      corpo = '<p class="rp-espera">' + IC.lock + '<span>Abre depois do passo ' + i + '.</span></p>';
+    } else if (e === 'vista') {
+      corpo = '<p class="rp-fb">' + this.txt(p.ideia) + '</p>' + this._trecho(p);
+    } else {
+      const ops = p.pergunta.opcoes.map((t, k) => {
+        let cls = 'rp-op', ic = '';
+        if (r !== undefined) {
+          if (k === p.pergunta.certa) { cls += ' certa'; ic = '<span class="rp-ic">' + IC.ok + '</span>'; }
+          else if (k === r) { cls += ' errou'; ic = '<span class="rp-ic">' + IC.no + '</span>'; }
+          else cls += ' resto';
+        }
+        return '<button type="button" class="' + cls + '" data-rp-passo="' + i + '" data-rp-op="' + k + '"' + (r !== undefined ? ' disabled' : '') + '>' + ic + '<span>' + this.txt(t) + '</span></button>';
+      }).join('');
+      corpo = '<div class="rp-enq"><p class="rp-enq-p">' + this.txt(p.pergunta.texto) + '</p><div class="rp-enq-ops">' + ops + '</div></div>';
+      if (r !== undefined) {
+        corpo += (e === 'ok'
+          ? '<p class="rp-fb ok" tabindex="-1"><b>Perfeito.</b> ' + this.txt(p.ideia) + '</p>'
+          : '<p class="rp-fb no" tabindex="-1"><b>Calma.</b> ' + this.txt(p.erro) + '</p>') + this._trecho(p);
+      }
+    }
+    return '<li class="rp-ps ' + e + '"><div class="rp-ps-n">' + marca + '</div><div class="rp-ps-c"><p class="rp-eyebrow">Passo ' + (i + 1) + ' de ' + n + '</p>'
+      + '<h3 class="rp-h3">' + _escHtml(p.nome || '') + '</h3>' + corpo + '</div></li>';
+  },
+  // as cinco frases do teste aprovado; "acertou" = marcou a alternativa certa nesta tela
+  diagnostico(st) {
+    const P = st.c.passos, n = P.length, acertou = st.marcada != null && st.marcada === st.correta, erradas = [], puladas = [];
+    P.forEach((p, i) => { const r = st.respostas[i]; if (r === undefined) puladas.push(i); else if (r !== p.pergunta.certa) erradas.push(i); });
+    const nome = i => 'passo ' + (i + 1) + ', “' + _escHtml(P[i].nome || '') + '”';
+    if (puladas.length === n) return 'Você abriu a resolução sem responder às perguntas. Respondendo, essa parte mostra qual passo você precisa reforçar.';
+    if (st.marcada == null) {   // sem alternativa marcada (em branco, modal do caderno sem resposta): frases do Claude, 29/11
+      if (!erradas.length) return 'Você acertou ' + (puladas.length ? 'todos os passos que respondeu' : 'os ' + n + ' passos') + '. Agora tente a questão inteira sozinho, sem olhar a resolução.';
+      return 'O ' + nome(erradas[0]) + ', ainda está frágil' + (erradas.length > 1 ? ', e não é o único' : '') + '. Reforce esse ponto e tente a questão sem olhar a resolução.';
+    }
+    if (!erradas.length && acertou) return puladas.length ? 'Você acertou a questão e todos os passos que respondeu.' : 'Você acertou a questão e os ' + n + ' passos. Assunto em dia: pode seguir para a próxima.';
+    if (!erradas.length) return 'Você mostrou que sabe os passos, mas marcou a alternativa errada. Se você soube fazer até aí, tá ótimo: o erro deve ter sido de conta ou de leitura. Refaça com calma, sem olhar a resolução.';
+    if (acertou) return 'Você acertou a questão, mas o ' + nome(erradas[0]) + ', ainda está frágil' + (erradas.length > 1 ? ', e não é o único' : '') + '. Tem que acertar entendendo o que deve ser feito: vale reforçar esse ponto antes que ele derrube você em outra questão.';
+    return 'Errar é normal, faz parte do processo. O erro deve ter nascido no ' + nome(erradas[0]) + '. Reforce esse ponto e refaça a questão sem olhar a resolução.';
+  },
+  desenhar(inst) {
+    const st = this.estado[inst];
+    if (!st) return '';
+    const P = st.c.passos, n = P.length, IC = this.IC;
+    const fim = st.tudo || P.every((p, i) => st.respostas[i] !== undefined);
+    const trilha = P.map((p, i) => {
+      const e = this._situacao(st, i);
+      return '<li class="rp-t ' + e + '"><span class="rp-t-n">' + (e === 'ok' ? IC.ok : e === 'no' ? IC.no : (i + 1)) + '</span><span class="rp-t-nome">' + _escHtml(p.nome || '') + '</span></li>';
+    }).join('');
+    let h = '<section class="rp" data-rp="' + inst + '" aria-label="Resolução passo a passo"><div class="rp-top"><p class="rp-eyebrow">Resolução passo a passo</p>'
+      + '<h2 class="rp-h2">Essa questão a gente resolve em ' + n + ' passos.</h2>'
+      + (st.c.quer ? '<p class="rp-quer">' + this.txt(st.c.quer) + '</p>' : '')
+      + '<p class="rp-como">Antes de cada passo vem uma pergunta rápida, de duas opções. Ela mostra o que você já domina e o que precisa reforçar.</p></div>'
+      + '<ol class="rp-trilha" aria-label="Sequência dos passos">' + trilha + '</ol>'
+      + '<ol class="rp-passos">' + P.map((p, i) => this._passo(st, p, i)).join('') + '</ol>';
+    if (!fim) {
+      h += '<button type="button" class="rp-link" data-rp-acao="tudo">Ver a resolução toda de uma vez</button>';
+    } else {
+      const arm = Array.isArray(st.c.armadilhas) ? st.c.armadilhas : [];
+      h += '<div class="rp-fecho" tabindex="-1">'
+        + (st.c.resposta ? '<p class="rp-resp">' + this.txt(st.c.resposta) + '</p>' : '')
+        + (st.c.detalhe ? '<p class="rp-p"><b>O detalhe dessa questão.</b> ' + this.txt(st.c.detalhe) + '</p>' : '')
+        + (arm.length ? '<p class="rp-k">Cuidado com estas alternativas</p><ul class="rp-arm">' + arm.map(a => '<li>' + this.txt(a) + '</li>').join('') + '</ul>' : '')
+        + '</div>';
+      h += '<div class="rp-mapa"><p class="rp-eyebrow">Como você foi em cada passo</p><ul class="rp-mapa-l">' + P.map((p, i) => {
+        const r = st.respostas[i], ok = r === p.pergunta.certa;
+        const tag = r === undefined ? '<span class="rp-tag nd">Sem resposta</span>' : ok ? '<span class="rp-tag ok">Em dia</span>' : '<span class="rp-tag no">Reforçar</span>';
+        return '<li><span class="rp-m-nome">' + (i + 1) + '. ' + _escHtml(p.nome || '') + '</span>' + tag
+          + (r !== undefined && !ok ? '<span class="rp-m-as">Assunto para rever: ' + _escHtml(p.assunto || '') + '</span>' : '') + '</li>';
+      }).join('') + '</ul><p class="rp-diag">' + this.diagnostico(st) + '</p></div>';
+    }
+    return h + '</section>';
+  },
+  // clique numa opção ou em "Ver a resolução toda": muda só esta instância e redesenha só ela
+  clique(raiz, b) {
+    const inst = raiz.getAttribute('data-rp'), st = this.estado[inst];
+    if (!st) return;
+    let foco = null;
+    if (b.hasAttribute('data-rp-op')) {
+      const i = Number(b.getAttribute('data-rp-passo')), k = Number(b.getAttribute('data-rp-op'));
+      if (!st.c.passos[i] || st.tudo || st.respostas[i] !== undefined || !(k === 0 || k === 1)) return;
+      if (i > 0 && st.respostas[i - 1] === undefined) return;   // passo ainda travado
+      st.respostas[i] = k;
+      this.gravar(st, i, k);
+      foco = '.rp-passos > li:nth-child(' + (i + 1) + ') .rp-fb';
+    } else if (b.getAttribute('data-rp-acao') === 'tudo') {
+      if (st.tudo) return;
+      st.tudo = true;
+      foco = '.rp-fecho';
+    } else return;
+    raiz.outerHTML = this.desenhar(inst);
+    const nova = document.querySelector('[data-rp="' + inst + '"]');
+    const alvo = nova && foco ? nova.querySelector(foco) : null;
+    if (alvo) { try { alvo.focus({ preventScroll: true }); } catch (e) {} }
+  },
+  // A resposta vai pela fila (funciona sem internet; o reenvio usa o mesmo op_id e não duplica).
+  // Só resposta de aluno é gravada: professor e atendimento veem o componente sem gravar.
+  gravar(st, i, k) {
+    if (!(state.usuario && state.usuario.perfil === 'aluno')) return null;
+    const opId = rxUuid();
+    return FILA.enfileirar({ id: opId, tipo: 'rpc', payload: { fn: 'fn_responder_passo', args: { p_questao_id: st.qid, p_passo: i + 1, p_opcao: k, p_op_id: opId } } });
+  }
+};
+document.addEventListener('click', ev => {
+  const b = ev.target && ev.target.closest ? ev.target.closest('[data-rp-op],[data-rp-acao]') : null;
+  if (!b || b.disabled) return;
+  const raiz = b.closest('[data-rp]');
+  if (raiz) PASSOS.clique(raiz, b);
+});
+function _htmlExplicacao(q, marcada) {
+  if (q && PASSOS.mapa[q.id]) return PASSOS.html(q, marcada);   // resolução passo a passo (29/11/2026)
   if (q && q._explOk === false) return '<em class="expl-carregando">Carregando resolução…</em>';
   return formatarResolucao(q ? (q.explicacao || '') : '');
 }
-async function garantirExplicacoes(lista) {
+async function garantirExplicacoes(lista, semPassos) {
+  // os passos publicados são buscados junto, em paralelo com as resoluções (29/11/2026)
+  const passos = semPassos ? null : PASSOS.carregar((lista || []).filter(Boolean).map(q => q.id));
   const pend = (lista || []).filter(q => q && q._explOk === false);
-  if (!pend.length) return;
+  if (!pend.length) { if (passos) await passos; return; }
   const ids = [...new Set(pend.map(q => q.id))];
   for (let i = 0; i < ids.length; i += 300) {
     const { data, error } = await sb.from('v_questoes_legado').select('id, explicacao').in('id', ids.slice(i, i + 300));
@@ -8074,10 +8395,11 @@ async function garantirExplicacoes(lista) {
   }
   // sem acesso ou erro: não fica preso em "carregando"
   pend.forEach(q => { if (q._explOk === false) { q.explicacao = q.explicacao || ''; q._explOk = true; } });
+  if (passos) await passos;
 }
 async function garantirExplicacoesTodas() {
   if (state._explTodas) return;
-  await garantirExplicacoes(state.questoes || []);
+  await garantirExplicacoes(state.questoes || [], true);   // telas do professor: sem passos
   state._explTodas = true;
 }
 async function _preencherExplicacoes(lista) {
@@ -8085,6 +8407,8 @@ async function _preencherExplicacoes(lista) {
   document.querySelectorAll('[data-expl]').forEach(el => {
     const id = el.getAttribute('data-expl');
     const q = (lista || []).find(x => x && String(x.id) === id) || (state.questoes || []).find(x => String(x.id) === id);
+    if (el.querySelector('[data-rp]')) return;   // passo a passo já na tela: mantém o que o aluno respondeu
+    if (q && PASSOS.mapa[q.id]) { el.innerHTML = PASSOS.html(q, PASSOS.lerMarcada(el)); return; }
     if (q && q._explOk !== false) el.innerHTML = formatarResolucao(q.explicacao || '');
   });
 }
@@ -10506,7 +10830,7 @@ async function abrirQuestaoDoMini(sem, k, resp, gab) {
   // mostra a correção sem gravar resposta de estudo (a resposta valeu na prova em papel)
   _mostrarFeedbackQuestao(q, idx);
   // a questão não está no banco publicado: sem "caderno de erros" aqui
-  main.querySelectorAll('#explicacao-' + q.id + ' button').forEach(b => { const w = b.parentElement; if (w) w.remove(); });
+  main.querySelectorAll('#explicacao-' + q.id + ' button').forEach(b => { if (b.closest('[data-rp]')) return; const w = b.parentElement; if (w) w.remove(); });
   if (typeof renderMathInElement === 'function') { try { renderMathInElement(main, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {} }
   window.scrollTo(0, 0);
 }
@@ -11908,7 +12232,7 @@ async function finalizarConferenciaGabarito() {
           <div class="explicacao">
             <strong>Sua resposta:</strong> ${String.fromCharCode(65 + d.minhaResp)}) ${d.correto ? '✓ Correto!' : '✗ Incorreto'}<br>
             <strong>Gabarito:</strong> ${String.fromCharCode(65 + q.correta)})<br>
-            <strong>Explicação:</strong> <span data-expl="${q.id}">${_htmlExplicacao(q)}</span>
+            <strong>Explicação:</strong> <span data-expl="${q.id}" data-rp-m="${Number.isInteger(d.minhaResp) ? d.minhaResp : ''}">${_htmlExplicacao(q, d.minhaResp)}</span>
             ${btnCaderno}
             ${htmlBtnReportarErro(q.id, true)}
           </div>
@@ -14185,7 +14509,7 @@ function renderResultadoSimulado(registro, porTempo) {
           <div class="alternativas ${q.alternativasImg ? 'alts-em-imagem' : ''}">${altsHtml}</div>
           <div class="explicacao">
             <strong>Gabarito:</strong> ${String.fromCharCode(65 + q.correta)})<br>
-            <strong>Explicação:</strong> <span data-expl="${q.id}">${_htmlExplicacao(q)}</span>
+            <strong>Explicação:</strong> <span data-expl="${q.id}" data-rp-m="${Number.isInteger(d.resposta) ? d.resposta : ''}">${_htmlExplicacao(q, d.resposta)}</span>
             ${q.explicacaoImg ? `<div class="explicacao-img-wrap"><img class="explicacao-img" src="${q.explicacaoImg}" alt="resolução"></div>` : ''}
             ${htmlBtnReportarErro(q.id, true)}
           </div>
@@ -23047,7 +23371,7 @@ async function verQuestaoDoErro(erroId, qidDireto, opts) {
             ${resumo}
             ${btnCad}
             <div style="margin-top:12px;">
-              <strong>${opts && opts.rotulo ? 'Gabarito comentado:' : 'Explicação:'}</strong> <span data-expl="${q.id}">${_htmlExplicacao(q)}</span>
+              <strong>${opts && opts.rotulo ? 'Gabarito comentado:' : 'Explicação:'}</strong> <span data-expl="${q.id}" data-rp-m="${Number.isInteger(marcada) && marcada >= 0 ? marcada : ''}">${_htmlExplicacao(q, marcada)}</span>
             </div>
             ${q.explicacaoImg ? '<div class="explicacao-img-wrap"><img class="explicacao-img" src="' + q.explicacaoImg + '" alt="resolução"></div>' : ''}
           </div>
@@ -23060,7 +23384,7 @@ async function verQuestaoDoErro(erroId, qidDireto, opts) {
     </div>`;
   document.body.insertAdjacentHTML('beforeend', html);
   document.body.classList.add('modal-open');
-  if (q._explOk === false) _preencherExplicacoes([q]);
+  if (q._explOk === false || PASSOS.falta(q)) _preencherExplicacoes([q]);
 }
 function fecharQuestaoDoErro() {
   const m = document.getElementById('modal-caderno-questao');
@@ -24689,7 +25013,7 @@ const FILA = {
     if (op.tipo === 'tentativa') return 'Andamento de atividade';
     if (op.tipo === 'tentativa_descartar') return 'Descarte de atividade';
     if (op.tipo === 'lista' || op.tipo === 'lista_excluir') return 'Lista de questões';
-    if (op.tipo === 'rpc') return 'Simulado TRI (marcações)';
+    if (op.tipo === 'rpc') return op.payload && op.payload.fn === 'fn_responder_passo' ? 'Resposta de passo da resolução' : 'Simulado TRI (marcações)';
     return op.tipo;
   },
   proximoAtraso() { const seq = [2000, 5000, 15000, 30000, 60000]; return seq[Math.min(this._falhas, seq.length) - 1] || 2000; },
@@ -25105,6 +25429,7 @@ const CONFIAB = {
   aoSair() {
     if (cronometroInterval) clearInterval(cronometroInterval);
     FILA.parar(); TENTATIVAS.parar(); LISTAS_SYNC.parar();
+    try { PASSOS.limpar(); } catch (e) {}
     _estudoAtual = null; state.simuladoAtual = null;
     SYNC_UI.atualizar();
   }
@@ -25329,11 +25654,11 @@ function _mostrarFeedbackQuestao(q, idx) {
   const box = document.getElementById('explicacao-' + q.id);
   if (box) box.innerHTML = '<div class="explicacao"><strong>' + (correto ? '✓ Correto!' : '✗ Resposta incorreta.') + '</strong><br>'
     + '<strong>Gabarito:</strong> ' + String.fromCharCode(65 + q.correta) + ')<br>'
-    + '<strong>Explicação:</strong> <span data-expl="' + q.id + '">' + _htmlExplicacao(q) + '</span>'
+    + '<strong>Explicação:</strong> <span data-expl="' + q.id + '" data-rp-m="' + (idx >= 0 ? idx : '') + '">' + _htmlExplicacao(q, idx) + '</span>'
     + (q.explicacaoImg ? '<div class="explicacao-img-wrap"><img class="explicacao-img" src="' + q.explicacaoImg + '" alt="resolução"></div>' : '')
     + btnCaderno + '</div>';
   if (box) box.insertAdjacentHTML('beforeend', _htmlProximaQuestao(q));   // (Onda 2, 24/10/2026)
-  if (q._explOk === false) _preencherExplicacoes([q]);
+  if (q._explOk === false || PASSOS.falta(q)) _preencherExplicacoes([q]);
 }
 function responderQuestao(qid, idx, opts) {
   const q = state.questoes.find(x => x.id === qid);
