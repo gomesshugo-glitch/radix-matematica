@@ -69,12 +69,17 @@ section{padding:88px 0}
 .pl-fig{width:64px;height:64px;margin-bottom:14px}.pl-fig svg{width:100%;height:100%}
 .pl h3{margin-bottom:6px}.pl p{font-size:16px}
 /* preço */
-.preco{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.sub{font-size:19px;margin-bottom:30px}
+.ofs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.of{border:2px solid rgba(255,255,255,.35);padding:30px;border-radius:4px;display:flex;flex-direction:column}
+.of h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
+.of .btn{margin-top:auto;justify-content:center}
+.nota{font-size:15px;margin-top:22px;max-width:820px;opacity:.92}
 .selo{display:inline-block;background:var(--am);color:var(--ma);font-weight:800;font-stretch:125%;padding:6px 14px;font-size:18px;margin-bottom:18px}
-.de{font-size:24px}.de s{opacity:.8}
-.por{white-space:nowrap;font-size:clamp(60px,8.4vw,108px);font-weight:800;font-stretch:118%;letter-spacing:-.03em;line-height:1}
-.parc{font-size:26px;font-weight:700;margin:8px 0 18px}
-.mat{font-size:19px;margin-bottom:28px}
+.de{font-size:20px}.de s{opacity:.8}
+.por{white-space:nowrap;font-size:clamp(46px,5.6vw,72px);font-weight:800;font-stretch:118%;letter-spacing:-.03em;line-height:1}
+.parc{font-size:18px;font-weight:700;margin:8px 0 10px}
+.mat{font-size:16px;margin-bottom:26px}
 .preco ul{list-style:none;font-size:18px}.preco ul li{padding:10px 0;border-top:1px solid rgba(255,255,255,.25)}
 /* professor */
 .prof{align-items:center}
@@ -96,6 +101,7 @@ details p{margin-top:10px;max-width:760px}
 footer{padding:28px 0;font-size:14px}
 footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media (max-width:860px){
+ .ofs{grid-template-columns:1fr}
  .topo .in,.dois,.preco,.fecho .in{grid-template-columns:minmax(0,1fr)}
  .foto{min-height:440px;margin-top:-24px}
  .nome{margin-top:22px;font-size:min(14.2vw,96px)}
@@ -121,8 +127,8 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
    <h1 class="nome"><span class="l">radix</span><span class="b">elementar</span></h1>
    <p class="frase">a base que leva longe</p>
    <p class="lead">A Matemática do ensino fundamental 2 e da 1ª série do ensino médio, estudada do jeito que o ENEM cobra.</p>
-   <ul class="chips"><li>presencial em Mossoró</li><li>quartas à tarde</li><li>3 horas por semana</li><li>começa em 17/02/2027</li></ul>
-   <div class="cta-linha"><a class="btn" href="https://wa.me/5584998131870?text=Ol%C3%A1%21%20Quero%20me%20matricular%20no%20Radix%20Elementar%202027." target="_blank" rel="noopener" data-whats>quero me matricular</a><small data-oferta-curta>R$ 2.400 em até 10x</small></div>
+   <ul class="chips"><li>presencial em Mossoró</li><li>quartas, das 14h30 às 17h30</li><li>começa em 17/02/2027</li></ul>
+   <div class="cta-linha"><a class="btn" href="#matricula">quero me matricular</a><small data-oferta-curta>matrícula de R$ 360 e 10 mensalidades de R$ 240</small></div>
   </div>
   <div class="foto"><div class="f"><svg viewBox='0 0 186.6 223.2' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'><g transform='translate(0.00,0.00) scale(1.0000)' shape-rendering='geometricPrecision'><polygon points='50.00,136.60 136.60,136.60 136.60,223.20 50.00,223.20' fill='#0064FF'/><polygon points='50.00,136.60 50.00,86.60 0.00,86.60 0.00,136.60' fill='#FFC21A'/><polygon points='136.60,136.60 50.00,86.60 100.00,0.00 186.60,50.00' fill='#EA3E44'/><polygon points='50.00,136.60 136.60,136.60 50.00,86.60' fill='#0A1440'/></g></svg></div><img src="elementar-hugo.webp" alt="Professor Hugo Gomes" width="734" height="1100"></div>
  </div>
@@ -179,22 +185,30 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </section>
 
 <section class="mar" id="matricula">
- <div class="in preco">
-  <div>
-   <span class="selo" data-promo hidden>black friday · até 30/11</span>
-   <p class="de" data-promo hidden>de <s>R$ 2.400</s> por</p>
-   <p class="por" data-preco>R$ 2.400</p>
-   <p class="parc" data-parcela>em até 10x de R$ 240</p>
-   <p class="mat">material anual: R$ 360</p>
-   <a class="btn am" href="https://wa.me/5584998131870?text=Ol%C3%A1%21%20Quero%20me%20matricular%20no%20Radix%20Elementar%202027." target="_blank" rel="noopener" data-whats>quero me matricular</a>
+ <div class="in">
+  <span class="selo" data-promo hidden>black friday · até 05/12 · 20% no curso</span>
+  <h2>escolha como pagar</h2>
+  <p class="sub">O mesmo curso, o mesmo contrato. Muda só a forma de pagar.</p>
+  <div class="ofs">
+   <article class="of" data-oferta="pix">
+    <h3>mensalidades no PIX</h3>
+    <p class="de" data-promo hidden><s>10x de R$ 240,00</s></p>
+    <p class="por" data-preco>10x R$ 240</p>
+    <p class="parc">no PIX, todo dia 17, a partir de 17/02/2027</p>
+    <p class="mat">na matrícula: material de R$ 360, no PIX ou no cartão em até 10x</p>
+    <a class="btn am" href="https://checkout.lumenio.com.br/radix-matematica?itens=cca13b02-8d96-4596-9202-0a45ffb2b0a7" data-href-promo="https://checkout.lumenio.com.br/radix-matematica?itens=cca13b02-8d96-4596-9202-0a45ffb2b0a7&cupom=BLACKFRIDAY20" data-checkout>matricular com mensalidades</a>
+   </article>
+   <article class="of" data-oferta="total">
+    <h3>pagamento total</h3>
+    <p class="de" data-promo hidden><s>R$ 2.760,00</s></p>
+    <p class="por" data-preco>R$ 2.760</p>
+    <p class="parc">no PIX à vista ou no cartão em até 10x</p>
+    <p class="mat">curso e material num pagamento só</p>
+    <a class="btn am" href="https://checkout.lumenio.com.br/radix-matematica?itens=6a4ea8c1-6e57-4d15-b3c2-06202368dad5" data-href-promo="https://checkout.lumenio.com.br/radix-matematica?itens=6a4ea8c1-6e57-4d15-b3c2-06202368dad5&cupom=BLACKFRIDAY20-CARTAO" data-checkout>matricular com pagamento total</a>
+   </article>
   </div>
-  <ul>
-   <li>32 encontros presenciais de 3 horas</li>
-   <li>4 módulos, do diagnóstico à devolutiva</li>
-   <li>simulado no fim de cada módulo</li>
-   <li>plataforma digital completa o ano inteiro</li>
-   <li>matrícula pelo WhatsApp do Radix</li>
-  </ul>
+  <p class="nota">O desconto vale só sobre o curso; o material de R$ 360 não muda. O responsável financeiro faz a matrícula no checkout da Lumen IO e aceita o <a href="https://api.lumenio.com.br/storefront/radix-matematica/listings/cca13b02-8d96-4596-9202-0a45ffb2b0a7/contract" target="_blank" rel="noopener">contrato</a> antes de pagar. Dúvidas? <a href="https://wa.me/5584998131870?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Radix%20Elementar%202027." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</p>
+  <p class="nota" data-fora hidden>As matrículas por esta página estão fechadas no momento. <a href="https://wa.me/5584998131870?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Radix%20Elementar%202027." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</p>
  </div>
 </section>
 
@@ -208,7 +222,7 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="amar">
  <div class="in">
   <h2>dúvidas</h2>
-  <details><summary>Quando começa?</summary><p>Na quarta-feira, 17 de fevereiro de 2027, depois do Carnaval. São 32 encontros, às quartas à tarde, com 3 horas cada um.</p></details><details><summary>É presencial ou online?</summary><p>A aula é presencial, em Mossoró, comigo. A plataforma do Radix fica com você o ano inteiro, para treinar e rever em casa.</p></details><details><summary>Para quem é?</summary><p>Para quem está no 9º ano, na 1ª ou na 2ª série e quer rever a Matemática do ensino fundamental 2 e da 1ª série do ensino médio do jeito que o ENEM cobra.</p></details><details><summary>O material está incluído?</summary><p>Não. O material anual custa R$ 360.</p></details><details><summary>Quantas turmas existem?</summary><p>Uma turma só, nas quartas à tarde.</p></details><details><summary>Como faço a matrícula?</summary><p>Pelo WhatsApp do Radix. Toque em "quero me matricular" e mande a mensagem que já vai pronta.</p></details>
+  <details><summary>Quando começa?</summary><p>Na quarta-feira, 17 de fevereiro de 2027, depois do Carnaval. São 32 encontros, às quartas à tarde, com 3 horas cada um.</p></details><details><summary>É presencial ou online?</summary><p>A aula é presencial, em Mossoró, comigo. A plataforma do Radix fica com você o ano inteiro, para treinar e rever em casa.</p></details><details><summary>Para quem é?</summary><p>Para quem está no 9º ano, na 1ª ou na 2ª série e quer rever a Matemática do ensino fundamental 2 e da 1ª série do ensino médio do jeito que o ENEM cobra.</p></details><details><summary>Qual é o horário?</summary><p>Às quartas, das 14h30 às 17h30.</p></details><details><summary>E o material?</summary><p>O material anual custa R$ 360. Nas mensalidades no PIX, ele é pago na matrícula, no PIX ou no cartão em até 10x. No pagamento total, ele já entra no valor.</p></details><details><summary>Qual a diferença entre as duas formas de pagamento?</summary><p>Só a forma de pagar. Nas mensalidades no PIX, você paga o material na matrícula e o curso em 10 mensalidades no PIX, todo dia 17, a partir de 17/02/2027. No pagamento total, curso e material vão num pagamento só, no PIX à vista ou no cartão em até 10x.</p></details><details><summary>Quantas turmas existem?</summary><p>Uma turma só, nas quartas à tarde.</p></details><details><summary>Como faço a matrícula?</summary><p>Escolha a forma de pagamento e toque em "matricular". No checkout, o responsável financeiro cria a conta, preenche os dados dele e do aluno, aceita o contrato e paga. O desconto da Black Friday já aparece aplicado.</p></details><details><summary>E o contrato?</summary><p>Depois do pagamento, a família baixa o contrato preenchido em Minha conta, na Lumen IO, assina e envia o PDF, ou entrega assinado em papel no Radix. As mensalidades só começam depois que o contrato chega.</p></details>
  </div>
 </section>
 
@@ -217,7 +231,7 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div>
    <h2>a base <b>que leva longe</b></h2>
    <p class="lead">Uma turma só, começando em 17 de fevereiro de 2027.</p>
-   <a class="btn" href="https://wa.me/5584998131870?text=Ol%C3%A1%21%20Quero%20me%20matricular%20no%20Radix%20Elementar%202027." target="_blank" rel="noopener" data-whats>quero me matricular</a>
+   <a class="btn" href="#matricula">quero me matricular</a>
   </div>
   <div class="f"><svg viewBox='0 0 186.6 223.2' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'><g transform='translate(0.00,0.00) scale(1.0000)' shape-rendering='geometricPrecision'><polygon points='50.00,136.60 136.60,136.60 136.60,223.20 50.00,223.20' fill='#0064FF'/><polygon points='50.00,136.60 50.00,86.60 0.00,86.60 0.00,136.60' fill='#FFC21A'/><polygon points='136.60,136.60 50.00,86.60 100.00,0.00 186.60,50.00' fill='#EA3E44'/><polygon points='50.00,136.60 136.60,136.60 50.00,86.60' fill='#FFFFFF'/></g></svg></div>
  </div>
@@ -226,18 +240,48 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <footer><div class="in"><span>@radixmatematica</span><span>radix elementar · turma 2027</span></div></footer>
 
 <script>
-// Promoção da Black Friday: some sozinha em 2026-12-01T00:00:00-03:00. Sem JavaScript a página mostra o preço cheio.
+// Black Friday até 05/12 (cupons no link do checkout); some sozinha em 2026-12-06T00:00:00-03:00.
+// Os preços cheios são conferidos na API pública da Lumen: se mudarem, a promoção não aparece e os preços seguem a API;
+// se uma oferta sair de venda (404), o botão dela troca pelo WhatsApp. Sem JavaScript: preço cheio e link sem cupom.
 (function(){
-  var O = {cheio:2400, promo:1920, parcelas:10, fim:new Date('2026-12-01T00:00:00-03:00')};
-  function brl(v){return 'R$ ' + Math.round(v).toLocaleString('pt-BR');}
+  var FIM = new Date('2026-12-06T00:00:00-03:00');
   var q = new URLSearchParams(location.search).get('agora');
   var agora = q ? new Date(q) : new Date();
-  if (agora < O.fim) {
-    document.querySelectorAll('[data-promo]').forEach(function(e){e.hidden = false;});
-    document.querySelector('[data-preco]').textContent = brl(O.promo);
-    document.querySelector('[data-parcela]').textContent = 'em até ' + O.parcelas + 'x de ' + brl(O.promo / O.parcelas);
-    document.querySelector('[data-oferta-curta]').textContent = 'black friday: ' + brl(O.promo) + ' até 30/11';
+  var promo = agora < FIM;
+  var ESPERADO = {pix: {price: '360.00', mensal: '240.00'}, total: {price: '2760.00', mensal: null}};
+  var IDS = {pix: 'cca13b02-8d96-4596-9202-0a45ffb2b0a7', total: '6a4ea8c1-6e57-4d15-b3c2-06202368dad5'};
+  var PROMO = {pix: '10x R$ 192', total: 'R$ 2.280'};
+  function brl(t){ var n = Number(t); return 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}); }
+  function aplicaPromo(){
+    document.querySelectorAll('[data-promo]').forEach(function(e){ e.hidden = false; });
+    document.querySelectorAll('[data-checkout]').forEach(function(a){ a.href = a.getAttribute('data-href-promo'); });
+    ['pix', 'total'].forEach(function(k){ document.querySelector('[data-oferta="' + k + '"] [data-preco]').textContent = PROMO[k]; });
+    document.querySelector('[data-oferta-curta]').textContent = 'black friday até 05/12: 10 mensalidades de R$ 192';
   }
+  if (promo) aplicaPromo();
+  var fechadas = 0;
+  Object.keys(IDS).forEach(function(k){
+    fetch('https://api.lumenio.com.br/storefront/radix-matematica/listings/' + IDS[k]).then(function(r){
+      if (r.status === 404) { throw 404; }
+      return r.ok ? r.json() : null;
+    }).then(function(d){
+      if (!d) return;
+      var mensal = d.monthlyFee ? d.monthlyFee.amount : null;
+      if (d.price !== ESPERADO[k].price || mensal !== ESPERADO[k].mensal) {
+        // preço mudou na loja: mostra o preço cheio da API, sem promessa de desconto
+        var c = document.querySelector('[data-oferta="' + k + '"]');
+        c.querySelectorAll('[data-promo]').forEach(function(e){ e.hidden = true; });
+        c.querySelector('[data-preco]').textContent = mensal ? (d.monthlyFee.cycleCount + 'x ' + brl(mensal)) : brl(d.price);
+        var a = c.querySelector('[data-checkout]'); a.href = a.href.split('&cupom=')[0];
+      }
+    }).catch(function(e){
+      if (e !== 404) return;
+      var c = document.querySelector('[data-oferta="' + k + '"]');
+      c.querySelectorAll('[data-promo]').forEach(function(e){ e.hidden = true; });
+      var a = c.querySelector('[data-checkout]'); a.href = 'https://wa.me/5584998131870?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Radix%20Elementar%202027.'; a.textContent = 'falar no WhatsApp'; a.target = '_blank';
+      if (++fechadas === 2) document.querySelector('[data-fora]').hidden = false;
+    });
+  });
 })();
 </script>
 </body>
