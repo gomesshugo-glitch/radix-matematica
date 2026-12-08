@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 01 do Radix 2027 · amostra grátis do material</title>
+<meta name="description" content="Baixe uma parte do material da semana 01 do Radix 2027: a teoria completa da Aula 01, as primeiras questões e o mapa mental.">
+<meta property="og:title" content="Semana 01 do Radix 2027 · amostra grátis do material">
+<meta property="og:description" content="A teoria completa da Aula 01, as primeiras questões e o mapa mental, em PDF.">
+<meta property="og:image" content="https://app.radixmatematica.com.br/radix27-link.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="radix27-simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--az:#0064FF;--vm:#EA3E44;--ma:#0A1440;--ge:#EEF3F7;--br:#FFFFFF;--w:1040px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--ma);background:var(--ge);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.in{max-width:var(--w);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-stretch:125%;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(30px,4.6vw,48px);font-weight:800;margin-bottom:22px}
+.ponto{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--vm);margin-left:.06em}
+.ass{font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.2em;font-size:13px;display:flex;align-items:center;gap:12px}
+.ass i{display:block;width:44px;height:2px;background:currentColor}
+.ass img{width:28px;height:auto}
+.chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;background:var(--vm);color:var(--br);padding:6px 12px;border-radius:999px;margin:34px 0 18px}
+h1{font-size:clamp(52px,9vw,104px);font-weight:800;color:var(--az);margin-bottom:22px}
+.lead{font-size:clamp(19px,2.2vw,22px);max-width:600px;margin-bottom:26px}
+.aula{display:flex;align-items:center;gap:14px;background:var(--br);border-radius:6px;padding:16px 18px;max-width:600px;margin-bottom:28px}
+.aula b{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.08em;color:var(--az);white-space:nowrap}
+.aula span{font-weight:700;font-stretch:112%}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--az);color:var(--br);text-decoration:none;font-weight:800;font-stretch:115%;font-size:20px;padding:19px 30px;border-radius:999px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex-shrink:0}
+.btn.br{background:var(--br);color:var(--az)}
+.info{font-size:15px;margin-top:12px;opacity:.8}
+.topo{padding:28px 0 64px}
+.linha{display:flex;align-items:center;gap:0;margin-top:44px;max-width:600px}
+.linha i{flex:1;height:2px;background:var(--az)}
+.linha s{width:12px;height:12px;border-radius:50%;background:var(--ma);flex-shrink:0;text-decoration:none}
+.linha s.v{background:var(--vm)}
+.linha img{width:34px;flex-shrink:0}
+section{padding:72px 0}
+.bco{background:var(--br)}
+.itens{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.itens li{border-top:4px solid var(--az);padding-top:16px}
+.itens b{display:block;font-size:22px;font-stretch:125%;line-height:1.1;margin-bottom:8px}
+.itens p{font-size:16px}
+.semana{margin-top:44px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
+.semana .n{font-size:clamp(64px,10vw,110px);font-weight:800;font-stretch:125%;color:var(--az);line-height:.9;letter-spacing:-.04em}
+.semana p{max-width:560px;font-size:18px}
+.vozes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.voz{background:var(--br);border-radius:6px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px}
+.voz q{font-size:19px;font-weight:600;font-stretch:108%;line-height:1.4;quotes:"\201C" "\201D"}
+.voz span{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--az)}
+.voz.grande{grid-column:1/-1;background:var(--ma);color:var(--br)}
+.voz.grande q{font-size:clamp(22px,3vw,28px)}
+.voz.grande span{color:#9DBBFF}
+.nota-vozes{font-size:14px;margin-top:18px;opacity:.75}
+.az{background:var(--az);color:var(--br)}
+.az h2{color:var(--br)}
+.az p{max-width:640px;font-size:19px;margin-bottom:28px}
+.botoes{display:flex;flex-wrap:wrap;gap:14px}
+footer{padding:26px 0;font-size:14px}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:760px){
+  body{font-size:17px}
+  section{padding:56px 0}
+  .itens{grid-template-columns:1fr}
+  .vozes{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="in">
+    <div class="ass">RADIX <i></i><img src="radix27-simbolo.png" alt="Radix"><i></i> 27</div>
+    <span class="chip">amostra grátis · material 2027</span>
+    <h1>a semana 01<br>do Radix 2027<span class="ponto"></span></h1>
+    <p class="lead">Baixe uma parte do material da primeira semana e veja, no papel, como eu explico cada ponto do assunto.</p>
+    <div class="aula"><b>AULA 01</b><span>Sistema Métrico Decimal e de Numeração</span></div>
+    <a class="btn" href="radix2027-semana01-amostra.pdf" download="Radix 2027 - Semana 01 - amostra.pdf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+      Baixar a amostra
+    </a>
+    <p class="info">PDF · 10 páginas · 2,4 MB · não precisa de cadastro</p>
+    <div class="linha" aria-hidden="true"><s class="v"></s><i></i><s></s><i></i><s></s><i></i><s></s><i></i><img src="radix27-simbolo.png" alt=""></div>
+  </div>
+</header>
+
+<section class="bco">
+  <div class="in">
+    <h2>o que vem na amostra<span class="ponto"></span></h2>
+    <ul class="itens">
+      <li><b>A teoria completa da Aula 01</b><p>Ponto a ponto, do zero, com a fala do professor, as pegadinhas e o "Tente agora" para você testar na hora.</p></li>
+      <li><b>As primeiras questões</b><p>A primeira página de questões da aula elementar, do jeito que elas aparecem no material.</p></li>
+      <li><b>O mapa mental da aula</b><p>O assunto inteiro numa página, para revisar antes da prova.</p></li>
+    </ul>
+    <div class="semana">
+      <span class="n">75</span>
+      <p>questões por semana no material completo: 30 na aula elementar e 45 na aula principal, 15 delas autorais. A amostra traz só o começo.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <h2>o que os monitores acharam<span class="ponto"></span></h2>
+    <div class="vozes">
+      <div class="voz grande"><q>Está bastante explicativo e detalhado, Hugo. Realmente esse material tá cobrindo o assunto de ponta a ponta sem pontas soltas</q><span>Alexandre, monitor do Radix</span></div>
+      <div class="voz"><q>Tá bem completo<br>Principalmente essa parte das pegadinhas<br>Tratou justamente do que o pessoal mais confunde</q><span>Fernanda, monitora do Radix</span></div>
+      <div class="voz"><q>A parte da pegadinha e que exemplifica suas falas e as perguntas do alunos é muito legal<br>Provoca a imersão do aluno no material</q><span>Pedro Guilherme, monitor do Radix</span></div>
+      <div class="voz"><q>tá mt incrível esse material, ensina até o passo a passo para responder cada questão<br>pra quem é iniciante isso aí é ouro dms</q><span>Lucinha, monitora do Radix</span></div>
+      <div class="voz"><q>Ficou excelente!!! Está muito completo e detalhado, muito bom para estudo e revisão</q><span>Yasmin, monitora do Radix</span></div>
+      <div class="voz"><q>Ficou muito bomm</q><span>Ana Caroline, monitora do Radix</span></div>
+    </div>
+    <p class="nota-vozes">Mensagens dos monitores do Radix no grupo da monitoria, do jeito que eles escreveram, quando viram a primeira versão do material, em dezembro de 2026.</p>
+  </div>
+</section>
+
+<section class="az">
+  <div class="in">
+    <h2>gostou?</h2>
+    <p>Esse é o material de todas as semanas do Radix 2027, na aula presencial em Mossoró e no curso online.</p>
+    <div class="botoes">
+      <a class="btn br" href="/matematica">Presencial em Mossoró</a>
+      <a class="btn br" href="/online">Curso online</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="in"><span>@radixmatematica</span><span>radix 2027 · material didático</span></div></footer>
+
+</body>
+</html>
