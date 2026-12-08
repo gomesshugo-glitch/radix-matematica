@@ -14,81 +14,106 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-:root{--az:#0064FF;--vm:#EA3E44;--ma:#0A1440;--ge:#EEF3F7;--br:#FFFFFF;--w:1040px}
+:root{--az:#0064FF;--vm:#EA3E44;--ma:#0A1440;--ge:#EEF3F7;--br:#FFFFFF;--w:1080px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Archivo,system-ui,sans-serif;color:var(--ma);background:var(--ge);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--ma);background:var(--ge);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.in{max-width:var(--w);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-stretch:125%;letter-spacing:-.02em;line-height:1.02}
-h2{font-size:clamp(30px,4.6vw,48px);font-weight:800;margin-bottom:22px}
-.ponto{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--vm);margin-left:.06em}
-.ass{font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.2em;font-size:13px;display:flex;align-items:center;gap:12px}
-.ass i{display:block;width:44px;height:2px;background:currentColor}
-.ass img{width:28px;height:auto}
-.chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;background:var(--vm);color:var(--br);padding:6px 12px;border-radius:999px;margin:34px 0 18px}
-h1{font-size:clamp(52px,9vw,104px);font-weight:800;color:var(--az);margin-bottom:22px}
-.lead{font-size:clamp(19px,2.2vw,22px);max-width:600px;margin-bottom:26px}
-.aula{display:flex;align-items:center;gap:14px;background:var(--br);border-radius:6px;padding:16px 18px;max-width:600px;margin-bottom:28px}
-.aula b{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.08em;color:var(--az);white-space:nowrap}
-.aula span{font-weight:700;font-stretch:112%}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--az);color:var(--br);text-decoration:none;font-weight:800;font-stretch:115%;font-size:20px;padding:19px 30px;border-radius:999px;transition:transform .15s}
+img{display:block;max-width:100%}
+.in{max-width:var(--w);margin:0 auto;padding:0 22px}
+h1,h2{font-stretch:125%;letter-spacing:-.025em;line-height:.98}
+h2{font-size:clamp(30px,7.4vw,46px);font-weight:800;margin-bottom:24px}
+.nw{white-space:nowrap}
+.ponto{display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--vm);margin-left:.05em}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500}
+.ass{font-size:12px;letter-spacing:.22em;display:flex;align-items:center;gap:12px}
+.ass i{display:block;width:40px;height:2px;background:currentColor}
+.ass img{width:26px;height:auto}
+.chip{display:inline-block;font-size:12px;letter-spacing:.06em;background:var(--vm);color:var(--br);padding:6px 12px;border-radius:999px}
+
+/* topo */
+.topo{padding:24px 0 8px}
+.topo .grade{display:grid;grid-template-columns:1fr;gap:8px}
+.chip{margin:26px 0 16px}
+h1{font-size:clamp(36px,10vw,92px);font-weight:800;color:var(--az);margin-bottom:18px}
+.lead{font-size:clamp(18px,4.6vw,21px);line-height:1.45;max-width:520px;margin-bottom:22px}
+.aula{display:flex;flex-direction:column;gap:4px;background:var(--br);border-left:5px solid var(--az);border-radius:4px;padding:14px 16px;max-width:520px;margin-bottom:22px}
+.aula b{font-size:12px;letter-spacing:.12em;color:var(--az)}
+.aula span{font-size:19px;font-weight:700;font-stretch:110%;line-height:1.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--az);color:var(--br);text-decoration:none;font-weight:800;font-stretch:115%;font-size:20px;padding:18px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(0,100,255,.25);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:22px;height:22px;flex-shrink:0}
-.btn.br{background:var(--br);color:var(--az)}
-.info{font-size:15px;margin-top:12px;opacity:.8}
-.topo{padding:28px 0 64px}
-.linha{display:flex;align-items:center;gap:0;margin-top:44px;max-width:600px}
-.linha i{flex:1;height:2px;background:var(--az)}
-.linha s{width:12px;height:12px;border-radius:50%;background:var(--ma);flex-shrink:0;text-decoration:none}
-.linha s.v{background:var(--vm)}
-.linha img{width:34px;flex-shrink:0}
-section{padding:72px 0}
+.btn.br{background:var(--br);color:var(--az);box-shadow:none}
+.info{font-size:14px;margin-top:10px;opacity:.75}
+.paginas{margin:26px -6px 0}
+.paginas img{width:100%;height:auto}
+
+section{padding:60px 0}
 .bco{background:var(--br)}
-.itens{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.itens li{border-top:4px solid var(--az);padding-top:16px}
-.itens b{display:block;font-size:22px;font-stretch:125%;line-height:1.1;margin-bottom:8px}
-.itens p{font-size:16px}
-.semana{margin-top:44px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
-.semana .n{font-size:clamp(64px,10vw,110px);font-weight:800;font-stretch:125%;color:var(--az);line-height:.9;letter-spacing:-.04em}
-.semana p{max-width:560px;font-size:18px}
-.vozes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.voz{background:var(--br);border-radius:6px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px}
-.voz q{font-size:19px;font-weight:600;font-stretch:108%;line-height:1.4;quotes:"\201C" "\201D"}
-.voz span{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--az)}
-.voz.grande{grid-column:1/-1;background:var(--ma);color:var(--br)}
-.voz.grande q{font-size:clamp(22px,3vw,28px)}
+
+/* o que vem */
+.itens{list-style:none;display:grid;grid-template-columns:1fr;gap:0}
+.itens li{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;padding:18px 0;border-top:2px solid var(--ge)}
+.itens li:last-child{border-bottom:2px solid var(--ge)}
+.itens .n{font-size:13px;color:var(--az);padding-top:5px}
+.itens b{display:block;font-size:21px;font-stretch:118%;line-height:1.15;margin-bottom:4px}
+.itens p{font-size:16px;opacity:.85}
+.semana{margin-top:34px;display:flex;align-items:center;gap:18px;background:var(--ge);border-radius:6px;padding:20px}
+.semana .n{font-size:clamp(56px,16vw,96px);font-weight:800;font-stretch:125%;color:var(--az);line-height:.85;letter-spacing:-.04em}
+.semana p{font-size:16px;line-height:1.4}
+
+/* vozes */
+.vozes{display:grid;grid-template-columns:1fr;gap:14px}
+.voz{background:var(--br);border-radius:6px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.voz q{font-size:17px;font-weight:600;font-stretch:106%;line-height:1.42;quotes:"\201C" "\201D"}
+.voz span{font-size:12px;letter-spacing:.04em;color:var(--az)}
+.voz.grande{background:var(--ma);color:var(--br)}
+.voz.grande q{font-size:clamp(20px,5.4vw,26px);line-height:1.3}
 .voz.grande span{color:#9DBBFF}
-.nota-vozes{font-size:14px;margin-top:18px;opacity:.75}
+.nota-vozes{font-size:13px;margin-top:16px;opacity:.7}
+.de-novo{margin-top:30px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+
+/* fecho */
 .az{background:var(--az);color:var(--br)}
 .az h2{color:var(--br)}
-.az p{max-width:640px;font-size:19px;margin-bottom:28px}
-.botoes{display:flex;flex-wrap:wrap;gap:14px}
-footer{padding:26px 0;font-size:14px}
-footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media (max-width:760px){
-  body{font-size:17px}
-  section{padding:56px 0}
-  .itens{grid-template-columns:1fr}
-  .vozes{grid-template-columns:1fr}
-  .btn{width:100%;justify-content:center}
+.az p{max-width:620px;font-size:18px;margin-bottom:24px}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:24px 0;font-size:13px}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:640px){
+  .btn{width:100%}
+}
+@media (min-width:860px){
+  .topo{padding:36px 0 24px}
+  .topo .grade{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+  h1{font-size:clamp(38px,4.2vw,56px)}
+  .paginas{margin:0}
+  .itens{grid-template-columns:repeat(3,1fr);gap:28px}
+  .itens li,.itens li:last-child{grid-template-columns:1fr;border:0;border-top:4px solid var(--az);padding-top:16px}
+  .itens .n{padding:0}
+  .vozes{grid-template-columns:repeat(2,1fr);gap:18px}
+  .voz.grande{grid-column:1/-1}
+  section{padding:80px 0}
 }
 </style>
 </head>
 <body>
 
 <header class="topo">
-  <div class="in">
-    <div class="ass">RADIX <i></i><img src="radix27-simbolo.png" alt="Radix"><i></i> 27</div>
-    <span class="chip">amostra grátis · material 2027</span>
-    <h1>a semana 01<br>do Radix 2027<span class="ponto"></span></h1>
-    <p class="lead">Baixe uma parte do material da primeira semana e veja, no papel, como eu explico cada ponto do assunto.</p>
-    <div class="aula"><b>AULA 01</b><span>Sistema Métrico Decimal e de Numeração</span></div>
-    <a class="btn" href="radix2027-semana01-amostra.pdf" download="Radix 2027 - Semana 01 - amostra.pdf">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
-      Baixar a amostra
-    </a>
-    <p class="info">PDF · 10 páginas · 2,4 MB · não precisa de cadastro</p>
-    <div class="linha" aria-hidden="true"><s class="v"></s><i></i><s></s><i></i><s></s><i></i><s></s><i></i><img src="radix27-simbolo.png" alt=""></div>
+  <div class="in grade">
+    <div>
+      <div class="ass mono">RADIX <i></i><img src="radix27-simbolo.png" alt="Radix"><i></i> 27</div>
+      <span class="chip mono">amostra grátis · material 2027</span>
+      <h1><span class="nw">a semana 01</span><br><span class="nw">do Radix 2027<span class="ponto"></span></span></h1>
+      <p class="lead">Baixe uma parte do material da primeira semana e veja, no papel, como eu explico cada ponto do assunto.</p>
+      <div class="aula"><b class="mono">AULA 01</b><span>Sistema Métrico Decimal e de Numeração</span></div>
+      <a class="btn" href="radix2027-semana01-amostra.pdf" download="Radix 2027 - Semana 01 - amostra.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+        Baixar a amostra
+      </a>
+      <p class="info">PDF · 10 páginas · 2,4 MB · não precisa de cadastro</p>
+    </div>
+    <div class="paginas"><img src="semana01-paginas.webp" width="1170" height="800" alt="Páginas da amostra: capa da Aula 01, uma página da teoria e o mapa mental"></div>
   </div>
 </header>
 
@@ -96,9 +121,9 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="in">
     <h2>o que vem na amostra<span class="ponto"></span></h2>
     <ul class="itens">
-      <li><b>A teoria completa da Aula 01</b><p>Ponto a ponto, do zero, com a fala do professor, as pegadinhas e o "Tente agora" para você testar na hora.</p></li>
-      <li><b>As primeiras questões</b><p>A primeira página de questões da aula elementar, do jeito que elas aparecem no material.</p></li>
-      <li><b>O mapa mental da aula</b><p>O assunto inteiro numa página, para revisar antes da prova.</p></li>
+      <li><span class="n mono">01</span><div><b>A teoria completa da Aula 01</b><p>Ponto a ponto, do zero, com a fala do professor, as pegadinhas e o "Tente agora" para você testar na hora.</p></div></li>
+      <li><span class="n mono">02</span><div><b>As primeiras questões</b><p>A primeira página de questões da aula elementar, do jeito que elas aparecem no material.</p></div></li>
+      <li><span class="n mono">03</span><div><b>O mapa mental da aula</b><p>O assunto inteiro numa página, para revisar antes da prova.</p></div></li>
     </ul>
     <div class="semana">
       <span class="n">75</span>
@@ -111,14 +136,20 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="in">
     <h2>o que os monitores acharam<span class="ponto"></span></h2>
     <div class="vozes">
-      <div class="voz grande"><q>Está bastante explicativo e detalhado, Hugo. Realmente esse material tá cobrindo o assunto de ponta a ponta sem pontas soltas</q><span>Alexandre, monitor do Radix</span></div>
-      <div class="voz"><q>Tá bem completo<br>Principalmente essa parte das pegadinhas<br>Tratou justamente do que o pessoal mais confunde</q><span>Fernanda, monitora do Radix</span></div>
-      <div class="voz"><q>A parte da pegadinha e que exemplifica suas falas e as perguntas do alunos é muito legal<br>Provoca a imersão do aluno no material</q><span>Pedro Guilherme, monitor do Radix</span></div>
-      <div class="voz"><q>tá mt incrível esse material, ensina até o passo a passo para responder cada questão<br>pra quem é iniciante isso aí é ouro dms</q><span>Lucinha, monitora do Radix</span></div>
-      <div class="voz"><q>Ficou excelente!!! Está muito completo e detalhado, muito bom para estudo e revisão</q><span>Yasmin, monitora do Radix</span></div>
-      <div class="voz"><q>Ficou muito bomm</q><span>Ana Caroline, monitora do Radix</span></div>
+      <div class="voz grande"><q>Está bastante explicativo e detalhado, Hugo. Realmente esse material tá cobrindo o assunto de ponta a ponta sem pontas soltas</q><span class="mono">Alexandre, monitor do Radix</span></div>
+      <div class="voz"><q>Tá bem completo<br>Principalmente essa parte das pegadinhas<br>Tratou justamente do que o pessoal mais confunde</q><span class="mono">Fernanda, monitora do Radix</span></div>
+      <div class="voz"><q>A parte da pegadinha e que exemplifica suas falas e as perguntas do alunos é muito legal<br>Provoca a imersão do aluno no material</q><span class="mono">Pedro Guilherme, monitor do Radix</span></div>
+      <div class="voz"><q>tá mt incrível esse material, ensina até o passo a passo para responder cada questão<br>pra quem é iniciante isso aí é ouro dms</q><span class="mono">Lucinha, monitora do Radix</span></div>
+      <div class="voz"><q>Ficou excelente!!! Está muito completo e detalhado, muito bom para estudo e revisão</q><span class="mono">Yasmin, monitora do Radix</span></div>
+      <div class="voz"><q>Ficou muito bomm</q><span class="mono">Ana Caroline, monitora do Radix</span></div>
     </div>
     <p class="nota-vozes">Mensagens dos monitores do Radix no grupo da monitoria, do jeito que eles escreveram, quando viram a primeira versão do material, em dezembro de 2026.</p>
+    <div class="de-novo">
+      <a class="btn" href="radix2027-semana01-amostra.pdf" download="Radix 2027 - Semana 01 - amostra.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+        Baixar a amostra
+      </a>
+    </div>
   </div>
 </section>
 
