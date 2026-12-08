@@ -80,6 +80,23 @@ section{padding:60px 0}
 footer{padding:24px 0;font-size:13px}
 footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+/* cadastro antes do download (08/12/2026) */
+[hidden]{display:none !important}
+.form{display:flex;flex-direction:column;gap:12px;max-width:520px;background:var(--br);border-radius:8px;padding:18px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;letter-spacing:.01em}
+.form input[type=text],.form input[type=tel]{font:inherit;font-size:18px;font-weight:500;color:var(--ma);border:2px solid #CFD8E3;border-radius:6px;padding:13px 14px;background:var(--br);outline:none}
+.form input[type=text]:focus,.form input[type=tel]:focus{border-color:var(--az)}
+.form label.ok{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500;font-size:14px;line-height:1.4}
+.form label.ok input{width:20px;height:20px;margin-top:1px;accent-color:var(--az);flex-shrink:0}
+.form .btn{margin-top:4px;width:100%;border:0;cursor:pointer;font-family:inherit}
+.form .btn[disabled]{opacity:.6;cursor:wait}
+.form .info{margin-top:0;text-align:center}
+.erro{color:#B4232A;font-size:14px;font-weight:700}
+.pronto{display:flex;flex-direction:column;gap:8px;max-width:520px;background:var(--br);border-radius:8px;padding:18px}
+.pronto b{font-size:20px;font-stretch:112%}
+.pronto p{font-size:15px;opacity:.8;margin-bottom:6px}
+.pronto .btn{width:100%}
+
 @media (max-width:640px){
   .btn{width:100%}
 }
@@ -107,11 +124,19 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <h1><span class="nw">a semana 01</span><br><span class="nw">do Radix 2027<span class="ponto"></span></span></h1>
       <p class="lead">Baixe uma parte do material da primeira semana e veja, no papel, como eu explico cada ponto do assunto.</p>
       <div class="aula"><b class="mono">AULA 01</b><span>Sistema Métrico Decimal e de Numeração</span></div>
-      <a class="btn" href="radix2027-semana01-amostra.pdf" download="Radix 2027 - Semana 01 - amostra.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
-        Baixar a amostra
-      </a>
-      <p class="info">PDF · 10 páginas · 2,4 MB · não precisa de cadastro</p>
+      <form id="baixar" class="form" novalidate>
+        <label>Seu nome<input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="120" placeholder="Como você se chama?" required></label>
+        <label>WhatsApp com DDD<input id="f-zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="(84) 99999-9999" required></label>
+        <label class="ok"><input id="f-ok" type="checkbox" required><span>Autorizo o Radix Matemática a falar comigo pelo WhatsApp sobre o curso.</span></label>
+        <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg> Baixar a amostra</button>
+        <p class="erro" id="f-erro" role="alert" hidden></p>
+        <p class="info">PDF · 10 páginas · 2,4 MB · grátis</p>
+      </form>
+      <div id="pronto" class="pronto" hidden>
+        <b>Pronto! O download começou.</b>
+        <p>Se não começou, toque no botão abaixo.</p>
+        <a class="btn" id="link-pdf" href="radix2027-semana01-amostra.pdf" download="Radix 2027 - Semana 01 - amostra.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg> Baixar a amostra</a>
+      </div>
     </div>
     <div class="paginas"><img src="semana01-paginas.webp" width="1170" height="800" alt="Páginas da amostra: capa da Aula 01, uma página da teoria e o mapa mental"></div>
   </div>
@@ -145,10 +170,7 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
     <p class="nota-vozes">Mensagens dos monitores do Radix no grupo da monitoria, do jeito que eles escreveram, quando viram a primeira versão do material, em dezembro de 2026.</p>
     <div class="de-novo">
-      <a class="btn" href="radix2027-semana01-amostra.pdf" download="Radix 2027 - Semana 01 - amostra.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
-        Baixar a amostra
-      </a>
+      <a class="btn" id="ir-baixar" href="#baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg> Baixar a amostra</a>
     </div>
   </div>
 </section>
@@ -166,5 +188,47 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <footer><div class="in"><span>@radixmatematica</span><span>radix 2027 · material didático</span></div></footer>
 
+<script>
+// Cadastro antes do download (pedido do Hugo, 08/12/2026): nome e WhatsApp vão para public.amostra_leads
+// pela RPC fn_amostra_registrar (supabase/2026-12-08_amostra_leads.sql). Quem já baixou neste aparelho vê o botão direto.
+(function () {
+  var URL_SB = 'https://bvvfalzwpwvkoghmjvom.supabase.co', CHAVE = 'sb_publishable_2_YTQi6igB_VeDBE6joJXg_SNPMIHcC', MARCA = 'rx_semana01_ok';
+  var f = document.getElementById('baixar'), pronto = document.getElementById('pronto'), erro = document.getElementById('f-erro');
+  var zap = document.getElementById('f-zap'), link = document.getElementById('link-pdf');
+  function jaBaixou() { try { return localStorage.getItem(MARCA) === '1'; } catch (e) { return false; } }
+  function mostrarPronto(baixar) {
+    f.hidden = true; pronto.hidden = false;
+    if (baixar) link.click();
+  }
+  if (jaBaixou()) { f.hidden = true; pronto.hidden = false; pronto.querySelector('b').textContent = 'Sua amostra está aqui.'; pronto.querySelector('p').textContent = 'Toque para baixar de novo.'; }
+  document.getElementById('ir-baixar').addEventListener('click', function (ev) {
+    if (jaBaixou()) { ev.preventDefault(); link.click(); }
+  });
+  zap.addEventListener('input', function () {
+    var d = zap.value.replace(/\D/g, '').slice(0, 11), t = d;
+    if (d.length > 2) t = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 7) t = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    zap.value = t;
+  });
+  function falha(msg) { erro.textContent = msg; erro.hidden = false; }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault(); erro.hidden = true;
+    var nome = document.getElementById('f-nome').value.trim(), d = zap.value.replace(/\D/g, '');
+    if (nome.length < 2) return falha('Escreva o seu nome.');
+    if (d.length < 10 || d.length > 11) return falha('Confira o WhatsApp: DDD e número, só com algarismos.');
+    if (!document.getElementById('f-ok').checked) return falha('Para baixar, marque a autorização.');
+    var b = f.querySelector('button'); b.disabled = true;
+    fetch(URL_SB + '/rest/v1/rpc/fn_amostra_registrar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': CHAVE },
+      body: JSON.stringify({ p_material: 'semana01', p_nome: nome, p_whatsapp: d, p_consentimento: true })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      b.disabled = false;
+      if (j && j.ok) { try { localStorage.setItem(MARCA, '1'); } catch (e) {} mostrarPronto(true); return; }
+      var m = { nome_invalido: 'Escreva o seu nome.', whatsapp_invalido: 'Confira o WhatsApp: DDD e número.', consentimento_obrigatorio: 'Para baixar, marque a autorização.', muitas_tentativas: 'Muitas tentativas daqui. Tente de novo mais tarde.' };
+      falha((j && m[j.erro]) || 'Não deu certo agora. Tente de novo em instantes.');
+    }).catch(function () { b.disabled = false; falha('Sem conexão agora. Tente de novo em instantes.'); });
+  });
+})();
+</script>
 </body>
 </html>
