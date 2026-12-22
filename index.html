@@ -19,6 +19,7 @@
 <meta name="twitter:title" content="Radix — Curso de Matemática">
 <meta name="twitter:description" content="Curso de Matemática para o ENEM, do básico ao avançado desde 2010.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000'/><path d='M 7 19 L 10 17 L 14 24 L 20 8 L 26 8' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+<script>if(/\bRadixApp\//.test(navigator.userAgent)){document.documentElement.classList.add('rx-app');(function(){var m=document.querySelector('meta[name=viewport]');if(m&&!/maximum-scale/.test(m.content))m.content+=', maximum-scale=1';})();}</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
 <!-- xlsx (importação), pdf.js (gabarito em PDF) e pdf-lib (gerar PDF) carregam sob demanda: carregarLib() -->
@@ -6861,6 +6862,52 @@
   .deg-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(234,62,68,.14),rgba(47,123,255,.10));border:1px solid rgba(234,62,68,.35);border-radius:14px;padding:12px 16px;margin:0 0 14px}
   .deg-banner-txt{flex:1 1 320px;font-size:14px;line-height:1.5}
   .deg-banner-btn{white-space:nowrap}
+  html.rx-app .rx-so-site{display:none!important}
+  .rx-so-app{display:none}
+  html.rx-app .rx-so-app{display:block}
+  :root{--rx-av-icone:rgba(0,100,255,.26);--rx-av-chave-off:rgba(147,163,196,.5)}
+  body.theme-light{--rx-av-icone:#E3EDFF;--rx-av-chave-off:#9AA6BD}
+  .rx-av-fundo{position:fixed;inset:0;z-index:9996;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,64,.52)}
+  .rx-av-folha{box-sizing:border-box;width:100%;max-width:520px;padding:30px 26px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px;background:var(--radix-surface);color:var(--radix-text);border-radius:28px 28px 0 0;font-family:inherit}
+  .rx-av-icone{width:56px;height:56px;border-radius:18px;background:var(--rx-av-icone);color:var(--radix-cyan);display:flex;align-items:center;justify-content:center}
+  .rx-av-texto{display:flex;flex-direction:column;gap:10px}
+  .rx-av-folha h1{margin:0;font-weight:800;font-stretch:125%;font-size:23px;line-height:1.08;letter-spacing:-.02em;color:var(--radix-text)}
+  .rx-av-folha p{margin:0;font-size:15.5px;line-height:1.42;color:var(--radix-text-2)}
+  .rx-av-botoes{display:flex;flex-direction:column;gap:10px}
+  .rx-av-primario,.rx-av-secundario{box-sizing:border-box;width:100%;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+  .rx-av-primario{height:52px;border:0;background:var(--radix-blue);color:#fff}
+  .rx-av-secundario{height:50px;border:1.5px solid var(--radix-line-2,#CBD3DF);background:transparent;color:var(--radix-text)}
+  .rx-av-primario:focus-visible,.rx-av-secundario:focus-visible,.rx-av-chave:focus-visible,.rx-av-ativar:focus-visible{outline:0;box-shadow:var(--rx-focus,0 0 0 3px rgba(47,123,255,.55))}
+  .rx-av-bloco{box-sizing:border-box;margin:4px 0 10px;padding:18px 18px 6px;background:var(--radix-surface-2,var(--radix-surface));border:1px solid var(--radix-line-2,#DDE3EC);border-radius:22px;color:var(--radix-text)}
+  .rx-av-cab{display:flex;align-items:center;gap:10px;padding-bottom:10px}
+  .rx-av-cab h3{margin:0;font-weight:800;font-stretch:125%;font-size:16.5px;line-height:1.1;letter-spacing:-.01em;color:var(--radix-text)}
+  .rx-av-novo{padding:4px 10px;border-radius:999px;background:#D92D36;color:#fff;font-family:var(--id27-mono,ui-monospace,monospace);font-size:11px;font-weight:700}
+  .rx-av-nota{margin:0 0 12px;font-size:13.5px;line-height:1.4;color:var(--radix-text-2)}
+  .rx-av-nota b{color:var(--radix-text)}
+  .rx-av-ativar{box-sizing:border-box;width:100%;min-height:48px;margin:0 0 12px;border:0;border-radius:14px;background:var(--radix-blue);color:#fff;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+  .rx-av-linha{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--radix-line,#E6EBF2)}
+  .rx-av-linha>div{flex:1 1 0;display:flex;flex-direction:column;gap:3px}
+  .rx-av-linha b{font-size:15.5px;font-weight:700;color:var(--radix-text)}
+  .rx-av-linha span{font-size:13.5px;line-height:1.35;color:var(--radix-text-2)}
+  .rx-av-chave{flex:0 0 auto;width:52px;height:44px;padding:7px 0;border:0;border-radius:12px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .rx-av-chave>i{display:flex;justify-content:flex-start;align-items:center;width:52px;height:30px;box-sizing:border-box;padding:3px;border-radius:999px;background:var(--rx-av-chave-off);transition:background .15s}
+  .rx-av-chave[aria-pressed="true"]>i{justify-content:flex-end;background:var(--radix-blue)}
+  .rx-av-chave>i>i{display:block;width:24px;height:24px;border-radius:50%;background:#fff}
+  .rx-av-fecho{margin:0 0 18px;padding:0 4px;font-size:13.5px;line-height:1.4;color:var(--radix-text-2)}
+  body.theme-light #ra-enviar{color:#fff !important}
+  @media (max-width:900px){
+    html.rx-app .mk-login-wrap{padding:0;display:block;min-height:100vh}
+    html.rx-app .mk-login{max-width:none;border:0;border-radius:0;box-shadow:none;min-height:100vh;align-content:start}
+    html.rx-app .mk-login-left{padding:44px 28px 30px;background-image:repeating-radial-gradient(circle at 88% 70%,transparent 0 68px,var(--id27-p-anel) 68px 70px)!important}
+    html.rx-app .id27-assin{gap:12px;font-size:15px;letter-spacing:.14em}
+    html.rx-app .id27-assin i{flex:1 1 0;width:auto}
+    html.rx-app .id27-assin .id27-sym{width:52px}
+    html.rx-app .mk-h1.id27-h1{font-size:36px!important;margin-top:26px}
+    html.rx-app .mk-h1.id27-h1 br{display:none}
+    html.rx-app .mk-h1.id27-h1 em::after{content:" ";white-space:pre}
+    html.rx-app .mk-h1.id27-h1 span{font-size:23px;margin-top:4px}
+    html.rx-app .mk-login-right{padding:30px 28px 28px;justify-content:flex-start}
+  }
   .deg-banner-acoes{display:flex;gap:8px;flex-wrap:wrap}
   .deg-banner a.btn,.status-card a.btn{text-decoration:none !important}
   .deg-banner a.btn-primary,.status-card a.btn-primary{color:#fff !important}
@@ -7170,10 +7217,10 @@ body.theme-light .rp{--rp-line:rgba(10,20,64,.09);--rp-border:rgba(10,20,64,.17)
       
       <div class="id27-assin" aria-label="Radix Matemática, turma 2027"><span>RADIX</span><i></i><span class="id27-sym id27-auto"></span><i></i><span>27</span></div>
 
-      <h1 class="mk-h1 id27-h1">ponto <em>a</em><br>ponto,<span>até o seu sonho<b></b></span></h1><div class="id27-trilha" aria-hidden="true"><svg viewBox="0 0 448 178" preserveAspectRatio="xMinYMin meet"><g class="id27-aneis" fill="none" stroke="var(--id27-p-anel)" stroke-width="1.6"><circle cx="404" cy="30" r="46"></circle><circle cx="404" cy="30" r="80"></circle><circle cx="404" cy="30" r="114"></circle><circle cx="404" cy="30" r="148"></circle><circle cx="404" cy="30" r="182"></circle><circle cx="404" cy="30" r="216"></circle><circle cx="404" cy="30" r="250"></circle><circle cx="404" cy="30" r="284"></circle><circle cx="404" cy="30" r="318"></circle><circle cx="404" cy="30" r="352"></circle><circle cx="404" cy="30" r="386"></circle><circle cx="404" cy="30" r="420"></circle><circle cx="404" cy="30" r="454"></circle><circle cx="404" cy="30" r="488"></circle><circle cx="404" cy="30" r="522"></circle><circle cx="404" cy="30" r="556"></circle><circle cx="404" cy="30" r="590"></circle><circle cx="404" cy="30" r="624"></circle><circle cx="404" cy="30" r="658"></circle><circle cx="404" cy="30" r="692"></circle><circle cx="404" cy="30" r="726"></circle><circle cx="404" cy="30" r="760"></circle><circle cx="404" cy="30" r="794"></circle><circle cx="404" cy="30" r="828"></circle><circle cx="404" cy="30" r="862"></circle><circle cx="404" cy="30" r="896"></circle><circle cx="404" cy="30" r="930"></circle><circle cx="404" cy="30" r="964"></circle><circle cx="404" cy="30" r="998"></circle><circle cx="404" cy="30" r="1032"></circle><circle cx="404" cy="30" r="1066"></circle><circle cx="404" cy="30" r="1100"></circle><circle cx="404" cy="30" r="1134"></circle><circle cx="404" cy="30" r="1168"></circle><circle cx="404" cy="30" r="1202"></circle><circle cx="404" cy="30" r="1236"></circle><circle cx="404" cy="30" r="1270"></circle><circle cx="404" cy="30" r="1304"></circle><circle cx="404" cy="30" r="1338"></circle><circle cx="404" cy="30" r="1372"></circle></g><polyline points="8,150 118,126 228,98 318,66" fill="none" stroke="var(--id27-p-linha)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><line x1="318" y1="66" x2="404" y2="30" stroke="var(--id27-p-linha)" stroke-width="2.4" stroke-dasharray="2.4 9" stroke-linecap="round"></line><circle cx="8" cy="150" r="7" fill="var(--id27-p-bola)"></circle><circle cx="118" cy="126" r="7" fill="var(--id27-p-bola)"></circle><circle cx="228" cy="98" r="7" fill="var(--id27-p-bola)"></circle><circle cx="318" cy="66" r="7" fill="var(--id27-p-bola)"></circle></svg><span class="id27-dia id27-dia-1" style="left:0.22%;top:91.57%">dia 01</span><span class="id27-dia" style="left:26.34%;top:78.09%">dia 02</span><span class="id27-dia" style="left:50.89%;top:62.36%">dia 03</span><span class="id27-dia" style="left:70.98%;top:44.38%">dia 04</span><span class="id27-sym id27-auto"></span><span class="id27-caixa">seu sonho</span></div><div class="id27-faixa" aria-hidden="true">radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027</div>
-      <p class="mk-lede">A nota do ENEM se constrói ponto a ponto. O Radix mostra qual é o seu próximo.</p>
+      <h1 class="mk-h1 id27-h1">ponto <em>a</em><br>ponto,<span>até o seu sonho<b></b></span></h1><div class="id27-trilha rx-so-site" aria-hidden="true"><svg viewBox="0 0 448 178" preserveAspectRatio="xMinYMin meet"><g class="id27-aneis" fill="none" stroke="var(--id27-p-anel)" stroke-width="1.6"><circle cx="404" cy="30" r="46"></circle><circle cx="404" cy="30" r="80"></circle><circle cx="404" cy="30" r="114"></circle><circle cx="404" cy="30" r="148"></circle><circle cx="404" cy="30" r="182"></circle><circle cx="404" cy="30" r="216"></circle><circle cx="404" cy="30" r="250"></circle><circle cx="404" cy="30" r="284"></circle><circle cx="404" cy="30" r="318"></circle><circle cx="404" cy="30" r="352"></circle><circle cx="404" cy="30" r="386"></circle><circle cx="404" cy="30" r="420"></circle><circle cx="404" cy="30" r="454"></circle><circle cx="404" cy="30" r="488"></circle><circle cx="404" cy="30" r="522"></circle><circle cx="404" cy="30" r="556"></circle><circle cx="404" cy="30" r="590"></circle><circle cx="404" cy="30" r="624"></circle><circle cx="404" cy="30" r="658"></circle><circle cx="404" cy="30" r="692"></circle><circle cx="404" cy="30" r="726"></circle><circle cx="404" cy="30" r="760"></circle><circle cx="404" cy="30" r="794"></circle><circle cx="404" cy="30" r="828"></circle><circle cx="404" cy="30" r="862"></circle><circle cx="404" cy="30" r="896"></circle><circle cx="404" cy="30" r="930"></circle><circle cx="404" cy="30" r="964"></circle><circle cx="404" cy="30" r="998"></circle><circle cx="404" cy="30" r="1032"></circle><circle cx="404" cy="30" r="1066"></circle><circle cx="404" cy="30" r="1100"></circle><circle cx="404" cy="30" r="1134"></circle><circle cx="404" cy="30" r="1168"></circle><circle cx="404" cy="30" r="1202"></circle><circle cx="404" cy="30" r="1236"></circle><circle cx="404" cy="30" r="1270"></circle><circle cx="404" cy="30" r="1304"></circle><circle cx="404" cy="30" r="1338"></circle><circle cx="404" cy="30" r="1372"></circle></g><polyline points="8,150 118,126 228,98 318,66" fill="none" stroke="var(--id27-p-linha)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><line x1="318" y1="66" x2="404" y2="30" stroke="var(--id27-p-linha)" stroke-width="2.4" stroke-dasharray="2.4 9" stroke-linecap="round"></line><circle cx="8" cy="150" r="7" fill="var(--id27-p-bola)"></circle><circle cx="118" cy="126" r="7" fill="var(--id27-p-bola)"></circle><circle cx="228" cy="98" r="7" fill="var(--id27-p-bola)"></circle><circle cx="318" cy="66" r="7" fill="var(--id27-p-bola)"></circle></svg><span class="id27-dia id27-dia-1" style="left:0.22%;top:91.57%">dia 01</span><span class="id27-dia" style="left:26.34%;top:78.09%">dia 02</span><span class="id27-dia" style="left:50.89%;top:62.36%">dia 03</span><span class="id27-dia" style="left:70.98%;top:44.38%">dia 04</span><span class="id27-sym id27-auto"></span><span class="id27-caixa">seu sonho</span></div><div class="id27-faixa" aria-hidden="true">radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027 | radix2027</div>
+      <p class="mk-lede rx-so-site">A nota do ENEM se constrói ponto a ponto. O Radix mostra qual é o seu próximo.</p>
 
-      <div class="mk-pill-row">
+      <div class="mk-pill-row rx-so-site">
         <div class="mk-pill">
           <div class="mk-pi">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -7212,7 +7259,7 @@ body.theme-light .rp{--rp-line:rgba(10,20,64,.09);--rp-border:rgba(10,20,64,.17)
         </div>
       </div>
 
-      <div class="mk-deg-cta">
+      <div class="mk-deg-cta rx-so-site">
         <button type="button" class="mk-deg-btn" onclick="abrirDegustacao()">
           Conhecer a plataforma por 15 dias
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -7230,9 +7277,9 @@ body.theme-light .rp{--rp-line:rgba(10,20,64,.09);--rp-border:rgba(10,20,64,.17)
 
     <!-- LADO DIREITO: FORMULÁRIO -->
     <div class="mk-login-right">
-      <div class="mk-tabs">
+      <div class="mk-tabs rx-so-site">
         <button class="auth-tab mk-tab on active" data-tab="signin" onclick="trocarAba('signin')">Entrar</button>
-        <button class="auth-tab mk-tab" data-tab="signup" onclick="trocarAba('signup')">Cadastrar</button>
+        <button class="auth-tab mk-tab rx-so-site" data-tab="signup" onclick="trocarAba('signup')">Cadastrar</button>
       </div>
 
       <div id="form-signin">
@@ -7255,12 +7302,13 @@ body.theme-light .rp{--rp-line:rgba(10,20,64,.09);--rp-border:rgba(10,20,64,.17)
           Entrar na plataforma
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
-        <p id="signin-link-deg" style="font-size:13px;text-align:center;margin-top:14px;">
+        <p id="signin-link-deg" class="rx-so-site" style="font-size:13px;text-align:center;margin-top:14px;">
           Ainda não é aluno? <a onclick="abrirDegustacao()" style="cursor:pointer;font-weight:700;color:var(--radix-blue,#0052D6);">Conheça a plataforma por 15 dias, grátis</a>
         </p>
+        <p class="rx-so-app" style="font-size:13px;text-align:center;margin-top:14px;color:var(--radix-text-muted);">App dos alunos do Radix Matemática.</p>
       </div>
 
-      <div id="form-signup" class="hidden">
+      <div id="form-signup" class="hidden rx-so-site">
         <div class="mk-form-title" id="signup-titulo">Crie sua conta.</div>
         <div class="mk-form-sub" id="signup-sub">Preencha os dados para liberar o acesso à plataforma.</div>
         <div id="signup-deg-banner" class="signup-deg-banner hidden">
@@ -7297,7 +7345,7 @@ body.theme-light .rp{--rp-line:rgba(10,20,64,.09);--rp-border:rgba(10,20,64,.17)
         <p style="font-size:12px;color:var(--radix-text-muted);text-align:center;margin-top:14px;">
           Ao se cadastrar, você confirma o uso da plataforma Radix de Matemática.
         </p>
-        <p id="signup-link-deg" style="font-size:13px;text-align:center;margin-top:6px;">
+        <p id="signup-link-deg" class="rx-so-site" style="font-size:13px;text-align:center;margin-top:6px;">
           Ainda não é aluno? <a onclick="abrirDegustacao()" style="cursor:pointer;font-weight:700;color:var(--radix-blue,#0052D6);">Conheça a plataforma por 15 dias</a> ou <a href="/online" target="_blank" rel="noopener" style="font-weight:700;color:var(--radix-blue,#0052D6);text-decoration:none;">faça sua matrícula 2027</a>
         </p>
       </div>
@@ -8657,6 +8705,311 @@ async function carregarDadosProfessor() {
   }));
 }
 
+// ========== MODO APP (casca nativa) ==========
+// A casca do app acrescenta "RadixApp/1" ao agente do navegador. Nela a plataforma não vende nada:
+// o que é venda leva a classe rx-so-site (some com html.rx-app) ou um ramo if (RX_APP).
+const RX_APP = /\bRadixApp\//.test(navigator.userAgent);
+// Plugins nativos da casca (Capacitor); null no navegador comum.
+function rxPonte() {
+  try { return (window.Capacitor && window.Capacitor.Plugins) || null; } catch (e) { return null; }
+}
+// Contas da equipe dentro do app (professor e atendimento): as telas delas ficam no site. Só o aviso e a saída; nenhum outro dado é pedido
+// (iniciarSessao chama estas funções logo depois de carregar o perfil e volta em seguida). Desenho e medidas: esboço Professor.dc.html.
+// titulo, texto e sair são constantes escritas aqui, nunca dado de usuário.
+function rxAppTelaNoSite(titulo, texto, sair) {
+  document.getElementById('view-login').classList.add('hidden');
+  document.getElementById('view-app').classList.add('hidden');
+  const v = document.getElementById('view-status');
+  v.classList.remove('hidden');
+  v.innerHTML = '<div style="width:100%;min-height:100vh;box-sizing:border-box;padding:0 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background-color:#EEF3F7;background-image:repeating-radial-gradient(circle at 50% 36%,transparent 0 68px,rgba(10,20,64,0.09) 68px 70px);font-family:Archivo,system-ui,sans-serif;color:#0A1440;text-align:center">'
+    + '<span class="rx-prof-sym" role="img" aria-label="Símbolo do Radix" style="display:block;width:112px;aspect-ratio:775/680;background:var(--id27-simbolo-preto) center/contain no-repeat"></span>'
+    + '<div style="display:flex;flex-direction:column;gap:10px">'
+    + '<h1 style="margin:0;font-weight:800;font-stretch:125%;font-size:25px;line-height:1.06;letter-spacing:-0.02em;color:#0064FF">' + titulo + '</h1>'
+    + '<p style="margin:0;font-size:16px;line-height:1.42;color:#3D465C">' + texto + '</p>'
+    + '</div>'
+    + '<div style="padding:10px 16px;border-radius:999px;background:#FFFFFF;border:1px solid #DDE3EC;font-family:\'JetBrains Mono\',ui-monospace,monospace;font-size:13px;font-weight:500;color:#0A1440">app.radixmatematica.com.br</div>'
+    + '<button type="button" style="box-sizing:border-box;min-height:50px;padding:0 34px;border:1.5px solid #CBD3DF;border-radius:14px;background:#FFFFFF;color:#0A1440;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer" onclick="' + sair + '">Sair</button>'
+    + '</div>';
+}
+function rxAppTelaProfessor() {
+  rxAppTelaNoSite('O painel do professor fica no site.', 'Este app é dos alunos. Para gerenciar turmas, questões e recados, abra a plataforma no navegador.', 'rxSairConta(true)');
+}
+// O Sair daqui passa pelos avisos (sem o true): o aparelho pode ter ficado registrado por um aluno que usou o app antes.
+function rxAppTelaAtendimento() {
+  rxAppTelaNoSite('O atendimento fica no site.', 'Este app é dos alunos. Para liberar testes e acompanhar pedidos, abra a plataforma no navegador.', 'rxSairConta()');
+}
+
+// Arquivos e links no app: gravar no cache do aparelho e abrir a folha de compartilhar; link externo no navegador do aparelho.
+const RX_MSG_SALVAR = 'Não foi possível salvar o arquivo. Tente de novo.';
+function rxBlobParaBase64(blob) {   // FileReader: serve para arquivos de vários megabytes (sem espalhar o array inteiro em String.fromCharCode)
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => { const s = String(r.result || ''); const i = s.indexOf(','); resolve(i < 0 ? '' : s.slice(i + 1)); };   // tira o prefixo data:...;base64,
+    r.onerror = () => reject(r.error || new Error('leitura do arquivo falhou'));
+    r.readAsDataURL(blob);
+  });
+}
+// Só no app. Devolve true se o arquivo foi gravado (fechar a folha de compartilhar não é erro) e false se falhou, com o aviso na tela. Nunca lança.
+async function rxSalvarArquivo(blob, nome) {
+  let gravado = false;
+  try {
+    const p = rxPonte();
+    if (!p || !p.Filesystem || !p.Share) throw new Error('ponte indisponível');
+    const r = await p.Filesystem.writeFile({ path: nome, data: await rxBlobParaBase64(blob), directory: 'CACHE' });
+    if (!r || !r.uri) throw new Error('o aparelho não devolveu o endereço do arquivo');
+    gravado = true;
+    await p.Share.share({ title: nome, url: r.uri });
+    return true;
+  } catch (e) {
+    if (gravado && /cancel/i.test(String((e && (e.message || e.errorMessage)) || e))) return true;   // o aluno fechou a folha de compartilhar
+    console.warn('[app] salvar arquivo:', e);
+    try { SYNC_UI.avisar(RX_MSG_SALVAR); } catch (e2) { /* sem aviso, mas sem exceção */ }
+    return false;
+  }
+}
+// Só no app: o link abre no navegador do aparelho; sem a ponte, o window.open de sempre.
+function rxAbrirFora(url) {
+  try {
+    const p = rxPonte();
+    if (RX_APP && p && p.Browser) { Promise.resolve(p.Browser.open({ url: url })).catch(() => { window.open(url, '_blank'); }); return; }
+  } catch (e) { /* cai no window.open */ }
+  window.open(url, '_blank');
+}
+
+// No app, link de nova aba (target="_blank"): outra origem abre no navegador do aparelho, a própria origem abre na mesma tela.
+if (RX_APP) {
+  document.addEventListener('click', function (ev) {
+    try {
+      if (ev.defaultPrevented) return;
+      const el = ev.target && ev.target.closest ? ev.target.closest('a[target="_blank"]') : null;
+      if (!el || !el.hasAttribute('href') || el.hasAttribute('download') || el.getClientRects().length === 0) return;
+      const alvo = new URL(el.getAttribute('href'), location.href);
+      if (alvo.protocol !== 'http:' && alvo.protocol !== 'https:') return;
+      ev.preventDefault();
+      if (alvo.origin === location.origin) location.assign(alvo.href); else rxAbrirFora(alvo.href);
+    } catch (e) { /* deixa o clique seguir o caminho de sempre */ }
+  }, true);
+}
+
+// ========== AVISOS NO APP (push) ==========
+// Só no app e só para aluno aprovado ou em teste. Plugin: @capacitor-firebase/messaging, pela ponte (rxPonte().FirebaseMessaging).
+// Regra de ouro: nada aqui lança para quem chamou nem trava a entrada, a saída, as telas de resultado ou o Perfil; falha é silenciosa
+// (o registro do aparelho tenta de novo na próxima abertura). Servidor: fn_aviso_registrar, fn_aviso_remover, fn_aviso_preferencia, fn_aviso_meu_estado.
+const RX_AVISOS_NEGADO = 'Os avisos estão desligados no celular.';
+const RX_AVISOS_COMO_LIGAR = 'Para ligar, abra as configurações do celular, toque em Notificações e escolha Radix.';   // texto NOVO, aguarda aprovação do dono: muda só aqui
+const RX_AVISOS_ERRO = 'Não foi possível salvar. Tente de novo.';
+const RX_AVISOS = {
+  _token: null,       // chave deste aparelho (a casca devolve a mesma ao próximo aluno; o servidor passa a chave para quem registrar)
+  _regUid: null,      // aluno para quem a chave já foi registrada nesta abertura
+  _sinc: null, _gen: 0, _ouvindo: false, _pref: null, _perm: null, _salvando: false, _pedidoMem: null,
+  _fm() { try { if (!RX_APP) return null; const p = rxPonte(); return (p && p.FirebaseMessaging) || null; } catch (e) { return null; } },
+  _aluno() { try { return !!(RX_APP && state.usuario && state.usuario.perfil === 'aluno' && state.usuario.id); } catch (e) { return false; } },
+  _sistema() { try { const s = window.Capacitor.getPlatform(); return (s === 'android' || s === 'ios') ? s : null; } catch (e) { return null; } },
+  // Resultado do sistema: 'granted' | 'denied' | 'prompt' | 'prompt-with-rationale'; null se não deu para saber.
+  async _permissao() { try { const r = await this._fm().checkPermissions(); return (r && r.receive) || null; } catch (e) { return null; } },
+  // Resolve sempre, com a resposta ou com { error } se passar do tempo ou falhar.
+  _limite(p, ms) {
+    return new Promise((res) => {
+      const t = setTimeout(() => res({ data: null, error: { message: 'tempo esgotado' } }), ms);
+      Promise.resolve(p).then((r) => { clearTimeout(t); res(r); }, (e) => { clearTimeout(t); res({ data: null, error: e || { message: 'falhou' } }); });
+    });
+  },
+  // Se a permissão já foi dada, pega a chave do aparelho e registra para o aluno. Silenciosa; uma por vez.
+  async sincronizar(concedida) {
+    if (!this._sinc) this._sinc = this._registrar(concedida).catch(() => {}).then(() => { this._sinc = null; });
+    return this._sinc;
+  },
+  async _registrar(concedida) {
+    try {
+      const fm = this._fm(), sis = this._sistema();
+      if (!fm || !sis || !this._aluno()) return;
+      const uid = state.usuario.id, gen = this._gen;
+      if (this._regUid === uid && this._token) return;
+      if (!concedida && (await this._permissao()) !== 'granted') return;
+      if (gen !== this._gen) return;   // saiu da conta enquanto isto andava
+      // Android: o canal que a casca declara como padrão; chamar de novo é seguro e a falha é ignorada
+      if (sis === 'android') { try { await fm.createChannel({ id: 'avisos', name: 'Avisos do Radix', importance: 4 }); } catch (e) { /* segue sem o canal */ } }
+      const r = await fm.getToken();
+      const token = r && r.token;
+      if (!token || gen !== this._gen) return;   // resposta tardia depois de sair: não guarda a chave nem registra
+      this._token = token;
+      this._ouvir(fm);
+      if (gen !== this._gen || !this._aluno() || state.usuario.id !== uid) return;   // a conta mudou enquanto a chave vinha
+      const { error } = await sb.rpc('fn_aviso_registrar', { p_token: token, p_sistema: sis });
+      if (error) { console.warn('[avisos] registro:', error.message || error); return; }
+      if (gen === this._gen) this._regUid = uid;
+    } catch (e) { console.warn('[avisos] sincronizar:', e); }
+  },
+  // Aviso que chega com o app aberto: o Android não mostra sozinho; vai para o aviso da própria tela (título e texto). Uma vez por abertura.
+  _ouvir(fm) {
+    if (this._ouvindo) return;
+    this._ouvindo = true;
+    try {
+      Promise.resolve(fm.addListener('notificationReceived', (ev) => {
+        try {
+          const n = (ev && ev.notification) || {};
+          const partes = [n.title, n.body].filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim());
+          if (partes.length) SYNC_UI.avisar(partes.join(': '), 8000);
+        } catch (e) { /* sem aviso, sem exceção */ }
+      })).catch(() => {});
+    } catch (e) { /* sem ouvinte */ }
+  },
+  // Pede a permissão do sistema (botão da folha ou do Perfil). Devolve o resultado do sistema ('granted', 'denied', ...) ou 'erro'.
+  async ativar() {
+    try {
+      const fm = this._fm();
+      if (!fm || !this._aluno()) { this._lembrarPedido(); return 'indisponivel'; }   // plugin ausente: não volta a pedir a cada visita
+      const r = await fm.requestPermissions();
+      const rec = (r && r.receive) || 'denied';
+      if (rec === 'granted') await this.sincronizar(true); else this._lembrarPedido();
+      return rec;
+    } catch (e) { console.warn('[avisos] ativar:', e); this._lembrarPedido(); return 'erro'; }   // plugin com erro: também não insiste
+  },
+  // ---- quando pedir: depois de uma atividade concluída, uma vez, sem insistir
+  _hoje() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
+  _lembrarPedido() {
+    try { localStorage.setItem('rx_aviso_pedido', this._hoje()); this._pedidoMem = null; } catch (e) { this._pedidoMem = this._hoje(); }
+  },
+  _pedidoRecente() {   // pediu nos últimos 30 dias?
+    let v = null;
+    try { v = localStorage.getItem('rx_aviso_pedido'); } catch (e) { v = null; }
+    v = v || this._pedidoMem;
+    const t = v ? Date.parse(v) : NaN;
+    const d = Date.now() - t;
+    return !isNaN(t) && d < 30 * 86400000 && d > -86400000;   // data mais de um dia no futuro (relógio errado) vale como ausente
+  },
+  _modalAberto() {
+    return document.body.classList.contains('modal-open') || !!document.querySelector('.modal-overlay') || !!document.getElementById('rx-aviso-pedido');
+  },
+  async pedirSePreciso() {
+    try {
+      if (!this._fm() || !this._aluno() || this._modalAberto() || this._pedidoRecente()) return false;
+      const perm = await this._permissao();
+      if (perm === 'granted') { this.sincronizar(); return false; }
+      if (perm !== 'prompt' && perm !== 'prompt-with-rationale') return false;   // 'denied' (o app não insiste) ou sem resposta
+      if (!this._aluno() || this._modalAberto() || this._pedidoRecente()) return false;   // algo mudou durante a espera
+      this._mostrarFolha();
+      return true;
+    } catch (e) { return false; }
+  },
+  _mostrarFolha() {
+    const el = document.createElement('div');
+    el.id = 'rx-aviso-pedido'; el.className = 'rx-av-fundo';
+    el.innerHTML = '<div class="rx-av-folha" role="dialog" aria-modal="true" aria-labelledby="rx-av-titulo" aria-describedby="rx-av-texto">'
+      + '<div class="rx-av-icone"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"></path><path d="M10 20a2.2 2.2 0 0 0 4 0"></path></svg></div>'
+      + '<div class="rx-av-texto"><h1 id="rx-av-titulo">Quer receber avisos do Radix?</h1>'
+      + '<p id="rx-av-texto">Você recebe os recados do professor e um lembrete quando ficar alguns dias sem praticar. Dá para desligar quando quiser, em Perfil.</p></div>'
+      + '<div class="rx-av-botoes"><button type="button" class="rx-av-primario" onclick="RX_AVISOS.responderFolha(true)">Ativar avisos</button>'
+      + '<button type="button" class="rx-av-secundario" onclick="RX_AVISOS.responderFolha(false)">Agora não</button></div></div>';
+    el.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') this.responderFolha(false); });
+    document.body.appendChild(el);
+    try { el.querySelector('.rx-av-primario').focus(); } catch (e) { /* sem foco */ }
+  },
+  async responderFolha(ativar) {
+    try { const e = document.getElementById('rx-aviso-pedido'); if (e) e.remove(); } catch (e2) { /* já saiu */ }
+    if (ativar) await this.ativar(); else this._lembrarPedido();
+  },
+  // ---- Perfil
+  async htmlBlocoPerfil() {
+    try {
+      if (!this._fm() || !this._aluno()) return '';
+      const perm = await this._permissao();
+      const { data, error } = await sb.rpc('fn_aviso_meu_estado');
+      if (error || !data) return '';
+      this._pref = { recado: data.recado !== false, lembrete: data.lembrete !== false };
+      this._perm = perm;
+      return this._htmlBloco();
+    } catch (e) { return ''; }
+  },
+  async montarPerfil() {
+    try {
+      const h = await this.htmlBlocoPerfil();
+      const el = document.getElementById('rx-avisos-perfil');
+      if (el) el.innerHTML = h;
+    } catch (e) { /* o Perfil abre sem o bloco */ }
+  },
+  _htmlChave(qual, nome, descricao) {
+    const on = !!(this._pref && this._pref[qual]);
+    return '<div class="rx-av-linha"><div><b>' + nome + '</b><span>' + descricao + '</span></div>'
+      + '<button type="button" class="rx-av-chave" data-rx-av="' + qual + '" data-rx-nome="' + nome + '" aria-pressed="' + on + '" aria-label="' + nome + ': ' + (on ? 'ligado' : 'desligado') + '" onclick="RX_AVISOS.alternar(this.getAttribute(&quot;data-rx-av&quot;))"><i aria-hidden="true"><i></i></i></button></div>';
+  },
+  _htmlBloco() {
+    let aviso = '';
+    if (this._perm === 'denied') aviso = '<p class="rx-av-nota"><b>' + RX_AVISOS_NEGADO + '</b></p><p class="rx-av-nota">' + RX_AVISOS_COMO_LIGAR + '</p>';
+    else if (this._perm === 'prompt' || this._perm === 'prompt-with-rationale') aviso = '<button type="button" class="rx-av-ativar" onclick="RX_AVISOS.ativarDoPerfil()">Ativar avisos</button>';
+    return '<section class="rx-av-bloco" aria-labelledby="rx-av-bloco-titulo"><div class="rx-av-cab"><h3 id="rx-av-bloco-titulo">Avisos no celular</h3><span class="rx-av-novo">novo</span></div>'
+      + aviso
+      + this._htmlChave('recado', 'Recados do professor', 'Avisos que o professor manda para você ou para a sua turma.')
+      + this._htmlChave('lembrete', 'Lembrete de prática', 'Quando você ficar 5 dias sem resolver questão. No máximo um por semana.')
+      + '</section><p class="rx-av-fecho">Desligou aqui, o Radix para de enviar na hora.</p>';
+  },
+  async ativarDoPerfil() {
+    await this.ativar();
+    await this.montarPerfil();
+  },
+  _pintarChaves() {
+    try {
+      document.querySelectorAll('#rx-avisos-perfil [data-rx-av]').forEach((b) => {
+        const on = !!(this._pref && this._pref[b.getAttribute('data-rx-av')]);
+        b.setAttribute('aria-pressed', String(on));
+        b.setAttribute('aria-label', b.getAttribute('data-rx-nome') + ': ' + (on ? 'ligado' : 'desligado'));
+      });
+    } catch (e) { /* tela já fechada */ }
+  },
+  // Toque numa chave: troca na hora, grava os DOIS valores e, se não gravar, a chave volta e aparece o aviso de erro.
+  async alternar(qual) {
+    if (this._salvando || !this._pref || (qual !== 'recado' && qual !== 'lembrete')) return;
+    this._salvando = true;
+    try {
+      const antes = { recado: this._pref.recado, lembrete: this._pref.lembrete };
+      const depois = { recado: antes.recado, lembrete: antes.lembrete };
+      depois[qual] = !antes[qual];
+      this._pref = depois; this._pintarChaves();
+      const ok = await this.salvarPreferencia(depois.recado, depois.lembrete);
+      if (!ok) { this._pref = antes; this._pintarChaves(); }
+    } catch (e) { /* nada a fazer */ } finally { this._salvando = false; }
+  },
+  async salvarPreferencia(recado, lembrete) {
+    try {
+      const r = await this._limite(sb.rpc('fn_aviso_preferencia', { p_recado: recado, p_lembrete: lembrete }), 15000);
+      if (r && !r.error) return true;
+    } catch (e) { /* cai no aviso */ }
+    try { SYNC_UI.avisar(RX_AVISOS_ERRO); } catch (e) { /* sem aviso, sem exceção */ }
+    return false;
+  },
+  // Antes de todo signOut do app: solta a chave deste aparelho no servidor e segue, aconteça o que acontecer (no máximo uns 3 s).
+  // Vale para qualquer sessão: se esta abertura não tem a chave em memória (o registro falhou ou nem terminou), pergunta ao plugin,
+  // porque o servidor pode guardar o registro de uma abertura anterior. Só se a permissão do sistema estiver concedida.
+  // Até 1,5 s para obter a chave (uma sincronização em andamento espera no máximo 0,6 s desse tempo); o resto, no mínimo 1 s, é do fn_aviso_remover.
+  // Não apaga a chave do aparelho: o próximo aluno que entrar registra a mesma e o servidor a passa para ele.
+  async aoSair() {
+    try {
+      if (!RX_APP) return;
+      const fm = this._fm();
+      if (!fm) return;
+      const t0 = Date.now(), limite = t0 + 1500;
+      const resta = () => Math.max(0, limite - Date.now());
+      let token = this._token;
+      if (!token && this._sinc) { await this._limite(this._sinc, 600); token = this._token; }   // uma sincronização em andamento ganha só 0,6 s: sobra tempo para pedir a chave
+      this._gen++;   // o que ainda estiver voltando (sincronização, chave) depois deste ponto não guarda nem registra nada
+      if (!token && resta() > 0) {
+        const perm = await this._limite(this._permissao(), resta());
+        if (perm === 'granted') {
+          const r = await this._limite((async () => fm.getToken())(), resta());
+          token = (r && typeof r.token === 'string' && r.token) || null;
+        }
+      }
+      if (token) await this._limite(sb.rpc('fn_aviso_remover', { p_token: token }), Math.max(1000, t0 + 3000 - Date.now()));
+    } catch (e) { /* segue para o signOut */ }
+    this._gen++; this._token = null; this._regUid = null;
+  }
+};
+// Botão Sair das telas e logout: no site comum é exatamente o signOut de sempre; no app passa antes por RX_AVISOS.aoSair().
+function rxSairConta(professor) {   // professor = true nas telas só do professor: ele nunca tem aparelho registrado
+  if (!RX_APP || professor) return sb.auth.signOut().then(() => location.reload());
+  return RX_AVISOS.aoSair().then(() => sb.auth.signOut()).then(() => location.reload());
+}
+
 // ========== AUTENTICAÇÃO SUPABASE ==========
 const SUPABASE_URL = 'https://bvvfalzwpwvkoghmjvom.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_2_YTQi6igB_VeDBE6joJXg_SNPMIHcC';
@@ -8705,6 +9058,7 @@ const DEGUSTACAO = {
 const ADMIN_EMAILS = ['gomess.hugo@gmail.com', 'direcao@colegiosimples.com'];
 
 function trocarAba(aba, manterModo) {
+  if (RX_APP && aba === 'signup') aba = 'signin';   // no app não há cadastro
   document.querySelectorAll('.auth-tab').forEach(t => {
     const ativa = t.dataset.tab === aba;
     t.classList.toggle('active', ativa);
@@ -8739,7 +9093,7 @@ function definirModoCadastro(deg) {
 // ============================================================
 const DEGUSTACAO_ABERTA = true;
 function abrirDegustacao() {
-  if (!DEGUSTACAO_ABERTA) return;   // não entram testes novos
+  if (!DEGUSTACAO_ABERTA || RX_APP) return;   // não entram testes novos; no app não há cadastro nem teste
   trocarAba('signup', true);
   definirModoCadastro(true);
   const el = document.getElementById('form-signup');
@@ -9061,6 +9415,7 @@ function fecharModalNovaSenha() {
 }
 async function cancelarNovaSenha() {
   // Encerra a sessão de recuperação e volta para o login limpo
+  if (RX_APP) { try { await RX_AVISOS.aoSair(); } catch (e) {} }   // solta o aparelho antes de sair (nunca lança)
   try { await sb.auth.signOut(); } catch (e) {}
   fecharModalNovaSenha();
 }
@@ -9158,6 +9513,7 @@ async function iniciarSessao() {
   if (ePerfil || !meuPerfil) {
     // sessão inválida/expirada ou perfil ausente: volta para o login limpo
     console.warn('[Radix] perfil não carregou:', ePerfil && ePerfil.message);
+    if (RX_APP) { try { await RX_AVISOS.aoSair(); } catch (e) {} }   // solta o aparelho antes de sair (nunca lança)
     try { await sb.auth.signOut(); } catch (e) {}
     return;
   }
@@ -9165,6 +9521,8 @@ async function iniciarSessao() {
     setMsg('Perfil não encontrado. Tente sair e entrar novamente.', 'var(--radix-red)');
     return;
   }
+  if (RX_APP && meuPerfil.perfil === 'professor') { rxAppTelaProfessor(); return; }   // no app o painel do professor não abre
+  if (RX_APP && meuPerfil.perfil === 'atendimento') { rxAppTelaAtendimento(); return; }   // no app a tela de atendimento não abre
   // Degustação: aluno recém-cadastrado (pendente, nunca degustou) entra em modo teste
   if (meuPerfil.status === 'pendente' && meuPerfil.perfil === 'aluno' && !meuPerfil.degustacao_inicio
       && user.user_metadata && user.user_metadata.degustacao === true) {
@@ -9265,6 +9623,7 @@ async function iniciarSessao() {
   await carregarDados();
   mostrarApp();
   _abrirDestinoInicial();
+  if (RX_APP) RX_AVISOS.sincronizar();   // nunca lança e não espera: a entrada não depende dos avisos
   } catch (e) {
     console.error('iniciarSessao falhou:', e);
     if (typeof setMsg === 'function') setMsg('Erro ao entrar: ' + (e?.message || e), 'var(--radix-red)');
@@ -9302,7 +9661,7 @@ function _mfaCampo(acao) {
     + '<input type="text" id="mfa-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="text-align:center;font-size:22px;letter-spacing:6px;" onkeydown="if(event.key===\'Enter\'){' + acao + '}"></div>'
     + '<p id="mfa-msg" style="font-size:13px;min-height:18px;color:var(--radix-red)"></p>';
 }
-function _mfaSair() { return '<div style="margin-top:14px"><button class="btn btn-secondary" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button></div>'; }
+function _mfaSair() { return '<div style="margin-top:14px"><button class="btn btn-secondary" onclick="rxSairConta(true)">Sair</button></div>'; }
 function mostrarTelaMfaVerificar(factorId, perfil) {
   const primeiro = String(perfil.nome || '').split(' ')[0];
   const acao = "mfaVerificar('" + factorId + "')";
@@ -9404,7 +9763,7 @@ function mostrarTelaAguardandoAprovacao(perfil) {
           Você receberá um e-mail assim que for liberado.
         </p>
         <div class="status-meta">E-mail cadastrado: <b>${_escHtml(perfil.email)}</b></div>
-        <button class="btn btn-secondary" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
+        <button class="btn btn-secondary" onclick="rxSairConta()">Sair</button>
       </div>
     </div>
   `;
@@ -9415,6 +9774,20 @@ function mostrarTelaDegustacaoExpirada(perfil) {
   document.getElementById('view-app').classList.add('hidden');
   const v = document.getElementById('view-status');
   v.classList.remove('hidden');
+  if (RX_APP) {   // no app: sem convite de matrícula, só o aviso e a saída
+    v.innerHTML = `
+    <div class="status-screen">
+      <div class="status-card">
+        <div class="status-ico status-ico-warn">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h2 class="status-titulo">Seu período de teste terminou.</h2>
+        <p class="status-msg">Fale com o Radix para continuar.</p>
+        <button class="btn btn-secondary" style="min-height:44px" onclick="rxSairConta()">Sair</button>
+      </div>
+    </div>`;
+    return;
+  }
   const primeiro = String(perfil.nome || '').split(' ')[0];
   v.innerHTML = `
     <div class="status-screen">
@@ -9429,7 +9802,7 @@ function mostrarTelaDegustacaoExpirada(perfil) {
         </p>
         <a class="btn btn-primary" href="${DEGUSTACAO.matriculaUrl}">Conhecer o curso 2027</a>
         ${DEGUSTACAO.whatsapp ? `<a class="btn btn-secondary" style="margin-top:10px" href="${DEGUSTACAO.zapUrl()}" target="_blank" rel="noopener">Falar com o professor no WhatsApp</a>` : ''}
-        <button class="btn btn-secondary" style="margin-top:10px" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
+        <button class="btn btn-secondary" style="margin-top:10px" onclick="rxSairConta()">Sair</button>
       </div>
     </div>
   `;
@@ -9442,7 +9815,7 @@ function _bannerDegustacao() {
       <div class="deg-banner-txt"><b>Degustação</b> · ${d === 1 ? 'último dia' : 'faltam ' + d + ' dias'}. Você está vendo uma amostra da plataforma, com questões do ENEM, simulados e uma prova do ENEM com nota TRI.</div>
       <div class="deg-banner-acoes">
         <button type="button" class="btn btn-secondary deg-banner-btn" onclick="ROTA.ir('guia')">Guia rápido</button>
-        <a class="btn btn-primary deg-banner-btn" href="${DEGUSTACAO.matriculaUrl}" target="_blank" rel="noopener">Quero me matricular em 2027</a>
+        <a class="btn btn-primary deg-banner-btn rx-so-site" href="${DEGUSTACAO.matriculaUrl}" target="_blank" rel="noopener">Quero me matricular em 2027</a>
       </div>
     </div>`;
 }
@@ -9473,7 +9846,7 @@ function renderGuiaDegustacao() {
     + passo(rxIco('estat'), 'Desempenho por assunto', 'Conforme você responde, a plataforma mostra em que assunto você acerta mais e em qual precisa treinar.', 'na degustação', 'Ver meu desempenho', 'desempenho')
     + (nM ? passo(_RXI2.arquivo, 'Aulas e materiais', (nV ? nV + (nV === 1 ? ' aula em vídeo e ' : ' aulas em vídeo e ') : '') + (nM - nV) + ((nM - nV) === 1 ? ' material' : ' materiais') + ' em PDF de algumas semanas do curso, para você ver como são as aulas e o material.', 'na degustação · amostra', 'Ver as aulas', 'aulas') : '')
     + '</div>'
-    + '<section class="rx-card deg-guia-mat"><span class="rx-kicker">Com a matrícula</span>'
+    + '<section class="rx-card deg-guia-mat rx-so-site"><span class="rx-kicker">Com a matrícula</span>'
     + '<h2 class="rx-h2">O que abre para a turma 2027</h2>'
     + '<ul><li>Banco completo de questões oficiais do ENEM com gabarito comentado</li><li>Todas as provas do ENEM com nota TRI</li><li>Simulados de até 45 questões</li><li>Aulas e materiais de todas as semanas do curso</li><li>Acompanhamento do professor Hugo Gomes</li></ul>'
     + '<div class="rx-next-acoes"><a class="rx-btn rx-btn-primary" style="text-decoration:none" href="' + DEGUSTACAO.matriculaUrl + '" target="_blank" rel="noopener">Quero me matricular em 2027</a>'
@@ -9501,21 +9874,21 @@ function _homeProximoPassoDeg() {
 // Simulado ENEM com nota TRI na degustação: uma prova, uma vez (o servidor aplica o mesmo limite).
 function _triDegCta() {
   return '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'
-    + '<a class="sim-btn sim-btn-primary" style="text-decoration:none" href="' + DEGUSTACAO.matriculaUrl + '" target="_blank" rel="noopener">Quero me matricular em 2027</a>'
+    + '<a class="sim-btn sim-btn-primary rx-so-site" style="text-decoration:none" href="' + DEGUSTACAO.matriculaUrl + '" target="_blank" rel="noopener">Quero me matricular em 2027</a>'
     + '<button type="button" class="sim-btn sim-btn-outline" onclick="ROTA.ir(\'guia\')">Voltar ao guia rápido</button></div>';
 }
 function _triDegJaFez(nTodas) {
   return '<div class="sim-card"><div class="sim-card-head"><div><div class="sim-card-t">Você já fez a prova da degustação</div>'
     + '<div class="sim-card-s">A nota e o relatório ficam guardados em Minhas notas, logo abaixo.</div></div></div>'
-    + '<p style="font-size:13.5px;line-height:1.55;margin:0;color:var(--radix-text)">Com a matrícula você faz as ' + nTodas + ' provas do ENEM que estão na plataforma, quantas vezes quiser, e abre cada questão com a resolução comentada.</p>'
+    + '<p class="rx-so-site" style="font-size:13.5px;line-height:1.55;margin:0;color:var(--radix-text)">Com a matrícula você faz as ' + nTodas + ' provas do ENEM que estão na plataforma, quantas vezes quiser, e abre cada questão com a resolução comentada.</p>'
     + _triDegCta() + '</div>';
 }
 function _triDegNota(nTodas) {
-  return '<div class="sim-note"><b style="color:var(--radix-text)">Na degustação</b> esta prova pode ser feita uma vez. As outras ' + Math.max(0, nTodas - 1) + ' provas do ENEM entram com a matrícula.</div>';
+  return '<div class="sim-note"><b style="color:var(--radix-text)">Na degustação</b> esta prova pode ser feita uma vez.' + (RX_APP ? '' : ' As outras ' + Math.max(0, nTodas - 1) + ' provas do ENEM entram com a matrícula.') + '</div>';
 }
 function _triDegResultado() {
   return '<div class="sim-card"><div class="sim-card-head"><div><div class="sim-card-t">Esta foi a prova da degustação</div>'
-    + '<div class="sim-card-s">Com a matrícula você abre cada questão desta prova com a resolução comentada, manda os erros para o caderno e faz as outras provas do ENEM com nota TRI.</div></div></div>'
+    + '<div class="sim-card-s rx-so-site">Com a matrícula você abre cada questão desta prova com a resolução comentada, manda os erros para o caderno e faz as outras provas do ENEM com nota TRI.</div></div></div>'
     + _triDegCta() + '</div>';
 }
 // Na degustação só as questões da amostra abrem; as demais ficam sem botão no relatório.
@@ -9665,7 +10038,7 @@ function mostrarTelaBloqueado(perfil) {
           <strong>${_escHtml(perfil.nome)}</strong>, seu acesso à plataforma Radix está bloqueado.
           Entre em contato com o professor Hugo Gomes para regularizar sua situação.
         </p>
-        <button class="btn btn-secondary" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
+        <button class="btn btn-secondary" onclick="rxSairConta()">Sair</button>
       </div>
     </div>
   `;
@@ -9693,18 +10066,19 @@ function mostrarTelaTurmaEncerrada(perfil, ano) {
           Obrigado por ter estudado com o Radix este ano. O acesso da turma ${a} à plataforma terminou junto com o curso.
           O seu histórico de estudo continua guardado nesta conta.
         </p>
-        <p class="status-msg">
+        <p class="status-msg rx-so-site">
           As matrículas de ${a + 1} estão abertas. Quem continua com a gente volta a entrar por esta mesma conta.
         </p>
-        <a class="btn btn-primary" href="${DEGUSTACAO.matriculaUrl}">Conhecer o curso ${a + 1}</a>
-        ${zap ? `<a class="btn btn-secondary" style="margin-top:10px" href="${zap}" target="_blank" rel="noopener">Falar com o professor no WhatsApp</a>` : ''}
-        <button class="btn btn-secondary" style="margin-top:10px" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
+        <a class="btn btn-primary rx-so-site" href="${DEGUSTACAO.matriculaUrl}">Conhecer o curso ${a + 1}</a>
+        ${zap ? `<a class="btn btn-secondary rx-so-site" style="margin-top:10px" href="${zap}" target="_blank" rel="noopener">Falar com o professor no WhatsApp</a>` : ''}
+        <button class="btn btn-secondary" style="margin-top:10px" onclick="rxSairConta()">Sair</button>
       </div>
     </div>
   `;
 }
 
 async function logout() {
+  if (RX_APP) await RX_AVISOS.aoSair();   // solta a chave deste aparelho (espera no máximo 3 s) e segue para o signOut
   await _cacheBancoLimpar();
   try { CONFIAB.aoSair(); } catch (e) {}
   try { NAV.desmontar(); } catch (e) {}
@@ -9899,7 +10273,7 @@ function mostrarTelaTelefoneObrigatorio() {
           Seus dados são usados apenas pelo professor para te contatar — nunca compartilhados.
         </p>
 
-        <button style="margin-top:18px;background:transparent;color:var(--radix-text-muted);border:none;cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:3px;" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
+        <button style="margin-top:18px;background:transparent;color:var(--radix-text-muted);border:none;cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:3px;" onclick="rxSairConta()">Sair</button>
       </div>
     </div>
   `;
@@ -10005,7 +10379,7 @@ function mostrarTelaTurmaObrigatoria() {
           Em caso de dúvida, fale com o professor antes de escolher — trocar depois é possível mas precisa de confirmação.
         </p>
 
-        <button style="margin-top:14px;background:transparent;color:var(--radix-text-muted);border:none;cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:3px;" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
+        <button style="margin-top:14px;background:transparent;color:var(--radix-text-muted);border:none;cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:3px;" onclick="rxSairConta()">Sair</button>
       </div>
     </div>
   `;
@@ -10105,7 +10479,7 @@ function mostrarTelaUploadFotoObrigatorio() {
           A foto será redimensionada automaticamente. Recomendamos foto frontal, clara, mostrando seu rosto.
         </p>
 
-        <button style="margin-top:18px;background:transparent;color:var(--radix-text-muted);border:none;cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:3px;" onclick="sb.auth.signOut().then(()=>location.reload())">Sair</button>
+        <button style="margin-top:18px;background:transparent;color:var(--radix-text-muted);border:none;cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:3px;" onclick="rxSairConta()">Sair</button>
       </div>
     </div>
   `;
@@ -10448,6 +10822,7 @@ async function abrirMeuPerfil() {
           </div>
         </div>` : ''}
 
+        ${(RX_APP && !isProf) ? '<div id="rx-avisos-perfil"></div>' : ''}
         <div class="modal-acoes">
           <button class="btn btn-secondary" onclick="fecharMeuPerfil()">Fechar</button>
           <button class="btn btn-success" onclick="salvarMeuPerfil()">Salvar alterações</button>
@@ -10457,6 +10832,7 @@ async function abrirMeuPerfil() {
   `;
   document.body.insertAdjacentHTML('beforeend', `<div id="modal-meu-perfil">${html}</div>`);
   document.body.classList.add('modal-open');
+  if (RX_APP && !isProf) RX_AVISOS.montarPerfil();   // nunca lança; o bloco aparece quando o estado chegar
 }
 
 function fecharMeuPerfil() {
@@ -10848,7 +11224,7 @@ function renderRevisaoFinal() {
     '<div class="breadcrumb"><a onclick="renderHome()">← Início</a> / Revisão Final</div>' +
     '<div class="rf-head">' +
       '<div><h2 class="rf-h2">Revisão Final ENEM 2026</h2><p class="rf-sub">' + sub + '</p></div>' +
-      '<a class="btn btn-secondary" href="/revisao-final" target="_blank" rel="noopener">Abrir em outra aba</a>' +
+      '<a class="btn btn-secondary rx-so-site" href="/revisao-final" target="_blank" rel="noopener">Abrir em outra aba</a>' +
     '</div>' +
     '<div class="rf-moldura">' +
       '<div class="rf-aviso" id="rf-aviso"><span class="rf-spin"></span><span>Carregando seu plano…</span></div>' +
@@ -11268,6 +11644,10 @@ function renderHome() {
         <div class="quick-card" onclick="abrirNotificarWhatsApp()">
           <div class="icon icon-success"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
           <div><h3>Notificar Alunos</h3><p>Mensagem via WhatsApp</p></div>
+        </div>
+        <div class="quick-card" onclick="recadoAppTodos()">
+          <div class="icon icon-info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+          <div><h3>Aviso no app</h3><p>Recado no celular do aluno</p></div>
         </div>
         <div class="quick-card" onclick="renderHistoricoNotificacoes()">
           <div class="icon icon-info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></div>
@@ -13228,9 +13608,14 @@ async function gerarPDFQuestoesClassico(questoes, tituloLista, includeGabaritoEm
     // Preserva acentos e espaços; só remove os caracteres proibidos pelo Windows.
     const safeName = _safeFileName(tituloLista, 'Lista');
     a.download = safeName + '.pdf';
+    if (RX_APP) {   // no app: cache do aparelho e folha de compartilhar
+      URL.revokeObjectURL(url);
+      await rxSalvarArquivo(blob, a.download);
+    } else {
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+    }
 
   } catch (e) {
     console.error('Erro PDF:', e);
@@ -13775,9 +14160,14 @@ async function gerarPDFQuestoes(questoes, tituloLista, includeGabaritoEmpty) {
     const a = document.createElement('a');
     a.href = url;
     a.download = _safeFileName(tituloLista, 'Lista') + '.pdf';
+    if (RX_APP) {   // no app: cache do aparelho e folha de compartilhar
+      URL.revokeObjectURL(url);
+      await rxSalvarArquivo(blob, a.download);
+    } else {
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+    }
   } catch (e) {
     console.error('Erro PDF:', e);
     alert('Erro: ' + (e.message || e));
@@ -14517,6 +14907,7 @@ function renderResultadoSimulado(registro, porTempo) {
       `;
     }).join('')}
   `;
+  if (RX_APP) RX_AVISOS.pedirSePreciso();
 }
 
 // ========== DESEMPENHO ==========
@@ -17790,6 +18181,10 @@ function filtrarAlunos() {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             Enviar WhatsApp pra ${t.nome.split(' — ')[0]}
           </button>
+          <button class="btn btn-secondary" style="padding:8px 14px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;" onclick="recadoAppTurma('${t.id}')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Aviso no app pra ${t.nome.split(' — ')[0]}
+          </button>
         </div>
       `;
     } else if (turmaFiltro === '__sem__') {
@@ -18284,6 +18679,10 @@ function renderListaAlunos(perfis, statusAtual) {
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
                         </button>
                       `}
+
+                      <button class="btn-icon" title="Aviso no app para ${_escHtml(p.nome)}" aria-label="Aviso no app para ${_escHtml(p.nome)}" onclick="recadoAppAluno('${p.id}')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                      </button>
 
                       ${statusAtual === 'pendente' && DEGUSTACAO_ABERTA ? `
                         <button class="btn-icon" title="Liberar período de teste (avisa o aluno por e-mail)" style="color:var(--radix-cyan,#0052D6);" onclick="liberarDegustacao('${p.id}')">
@@ -19185,6 +19584,7 @@ async function abrirMaterialLink(matId) {
   if (!mat) { alert('Material não encontrado'); return; }
   const url = await urlMaterial(mat);
   if (!url) { alert('Material sem link disponível.'); return; }
+  if (RX_APP) { rxAbrirFora(url); return; }   // no app: no navegador do aparelho
   window.open(url, '_blank');
 }
 
@@ -19307,9 +19707,14 @@ async function baixarPDFComMarcaDagua(matId) {
     a.href = url;
     const safeName = mat.titulo.replace(/[^a-zA-Z0-9_-]+/g,'_').substring(0, 50);
     a.download = safeName + '_' + nomeAluno.replace(/\s+/g,'_') + '.pdf';
+    if (RX_APP) {   // no app: cache do aparelho e folha de compartilhar
+      URL.revokeObjectURL(url);
+      if (!(await rxSalvarArquivo(blob, a.download))) return;   // download que não saiu não é registrado
+    } else {
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+    }
 
     // Registrar download (não bloqueia)
     sb.from('downloads_pdf').insert({ aluno_id: state.usuario.id, material_id: matId })
@@ -20111,6 +20516,143 @@ async function reativarSemana(n) {
 }
 
 // ========== NOTIFICAR ALUNOS VIA WHATSAPP ==========
+
+// ========== RECADO DO PROFESSOR NO APP (push, pelo site) ==========
+// Servidor: função enviar-aviso, corpo { tipo: 'recado', titulo, corpo, destino }. Título de 1 a 60 e mensagem de 1 a 240 caracteres, depois de aparar
+// os espaços das pontas e contados em pontos de código (Array.from), como o servidor conta. O texto que o professor digita nunca entra na página como HTML.
+const RECADO_TITULO_MAX = 60, RECADO_CORPO_MAX = 240;
+let RECADO_APP = { destino: null, enviando: false, travado: false };
+function _recadoTam(s) { return Array.from(String(s == null ? '' : s).trim()).length; }
+function _recadoPlural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
+function recadoAppTodos() { return abrirRecadoApp(); }
+function recadoAppTurma(id) { const t = turmaPorId(id); return abrirRecadoApp({ turmaId: id, escopoLabel: t ? t.nome : String(id) }); }
+function recadoAppAluno(id) { const p = _alunoDaLista(id); if (!p) return false; return abrirRecadoApp({ preFiltrado: [{ id: p.id, nome: p.nome }], escopoLabel: p.nome }); }
+// Mesmas opções de destino de abrirNotificarWhatsApp: sem opções = todos os aprovados; preFiltrado com UM aluno = esse aluno;
+// turmaId (e escopoLabel) = a turma. Outra lista de alunos não tem destino no servidor: não abre (devolve false).
+function abrirRecadoApp(opts) {
+  try {
+    if (RX_APP || !state.usuario || state.usuario.perfil !== 'professor') return false;
+    let destino, rotulo;
+    if (opts && opts.turmaId) { destino = { tipo: 'turma', id: String(opts.turmaId) }; rotulo = opts.escopoLabel || String(opts.turmaId); }
+    else if (opts && Array.isArray(opts.preFiltrado)) {
+      if (opts.preFiltrado.length !== 1 || !opts.preFiltrado[0].id) return false;
+      destino = { tipo: 'aluno', id: opts.preFiltrado[0].id }; rotulo = opts.escopoLabel || opts.preFiltrado[0].nome || 'aluno';
+    } else { destino = { tipo: 'todos' }; rotulo = 'todos os aprovados'; }
+    fecharRecadoApp();
+    RECADO_APP = { destino: destino, enviando: false, travado: false };
+    const sino = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+    const nota = 'font-size:11px;color:var(--radix-text-muted);';
+    const html = '<div class="modal-overlay" onclick="if(event.target===this&&!RECADO_APP.enviando)fecharRecadoApp()">'
+      + '<div class="modal whats-modal" role="dialog" aria-modal="true" aria-labelledby="ra-h">'
+      + '<div class="whats-head"><div class="whats-ico">' + sino + '</div><div>'
+      + '<h2 id="ra-h" style="margin:0;font-size:20px;">Aviso no app</h2>'
+      + '<div style="font-size:12.5px;color:var(--radix-text-muted);margin-top:4px;">Aviso no celular dos alunos · escopo: <b>' + _escHtml(rotulo) + '</b></div>'
+      + '</div></div>'
+      + '<div class="form-group" style="margin-top:18px;"><label for="ra-titulo">Título</label>'
+      + '<input id="ra-titulo" type="text" autocomplete="off" oninput="_recadoEntrada()">'
+      + '<div style="text-align:right;margin-top:4px;' + nota + '"><span id="ra-ct">0/' + RECADO_TITULO_MAX + '</span></div></div>'
+      + '<div class="form-group"><label for="ra-msg">Mensagem</label>'
+      + '<textarea id="ra-msg" rows="4" autocomplete="off" oninput="_recadoEntrada()"></textarea>'
+      + '<div style="text-align:right;margin-top:4px;' + nota + '"><span id="ra-cm">0/' + RECADO_CORPO_MAX + '</span></div></div>'
+      + '<div id="ra-resultado" role="status" aria-live="polite" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13.5px;line-height:1.5;word-break:break-word;"></div>'
+      + '<div class="modal-acoes">'
+      + '<button type="button" id="ra-fechar" class="btn btn-secondary" onclick="fecharRecadoApp()">Fechar</button>'
+      + '<button type="button" id="ra-enviar" class="btn btn-primary" disabled onclick="enviarRecadoApp()">Enviar aviso</button>'
+      + '</div></div></div>';
+    document.body.insertAdjacentHTML('beforeend', '<div id="modal-recado-app">' + html + '</div>');
+    document.body.classList.add('modal-open');
+    const campo = document.getElementById('ra-titulo');
+    if (campo && campo.focus) campo.focus();
+    return true;
+  } catch (e) { console.warn('[recado] abrir:', e); return false; }
+}
+function fecharRecadoApp() {
+  const m = document.getElementById('modal-recado-app');
+  if (m) m.remove();
+  if (!document.getElementById('modal-whats') && !document.querySelector('.modal-overlay')) document.body.classList.remove('modal-open');
+}
+// Contadores e botão: o botão só habilita com título e mensagem dentro dos limites, sem envio em andamento e sem um aviso igual já enviado.
+function _recadoAtualizar() {
+  const t = document.getElementById('ra-titulo'), m = document.getElementById('ra-msg'), b = document.getElementById('ra-enviar');
+  if (!t || !m || !b) return;
+  const nt = _recadoTam(t.value), nc = _recadoTam(m.value);
+  const ct = document.getElementById('ra-ct'), cm = document.getElementById('ra-cm');
+  ct.textContent = nt + '/' + RECADO_TITULO_MAX; cm.textContent = nc + '/' + RECADO_CORPO_MAX;
+  ct.style.color = nt > RECADO_TITULO_MAX ? '#b91c1c' : ''; cm.style.color = nc > RECADO_CORPO_MAX ? '#b91c1c' : '';
+  ct.style.fontWeight = nt > RECADO_TITULO_MAX ? '700' : ''; cm.style.fontWeight = nc > RECADO_CORPO_MAX ? '700' : '';
+  const valido = nt >= 1 && nt <= RECADO_TITULO_MAX && nc >= 1 && nc <= RECADO_CORPO_MAX;
+  b.disabled = !(valido && !RECADO_APP.enviando && !RECADO_APP.travado);
+  const f = document.getElementById('ra-fechar');
+  if (f) f.disabled = !!RECADO_APP.enviando;   // com um envio em andamento não se fecha: o aviso pode ter saído e o professor precisa ver a resposta
+}
+function _recadoMostrar(texto, erro) {
+  const r = document.getElementById('ra-resultado');
+  if (!r) return;
+  if (!texto) { r.style.display = 'none'; r.textContent = ''; return; }
+  r.textContent = texto;
+  r.setAttribute('role', erro ? 'alert' : 'status');
+  r.style.display = 'block';
+  r.style.background = erro ? '#fef2f2' : '#f0fdf4'; r.style.border = '1px solid ' + (erro ? '#fecaca' : '#bbf7d0'); r.style.color = erro ? '#991b1b' : '#166534';
+}
+// Digitar depois de um envio libera o botão de novo (e some o resultado, que já não vale para o texto novo).
+function _recadoEntrada() {
+  if (RECADO_APP.travado && !RECADO_APP.enviando) { RECADO_APP.travado = false; _recadoMostrar('', false); }
+  _recadoAtualizar();
+}
+// Mensagem do erro da função: o corpo é { erro: 'texto em português' }; o que não vier nesse formato passa por radixErroEdge.
+async function _recadoErroServidor(e) {
+  let msg = null, contagens = false;
+  try {
+    const ctx = e && e.context;
+    if (ctx && typeof ctx.clone === 'function' && typeof ctx.json === 'function') {
+      const b = await ctx.clone().json();
+      if (b && typeof b.erro === 'string' && b.erro.trim()) { msg = b.erro.trim(); contagens = typeof b.aparelhos === 'number' || typeof b.entregues === 'number'; }
+    }
+  } catch (_) { /* corpo ilegível: segue para radixErroEdge */ }
+  if (!msg) { try { msg = await radixErroEdge(e); } catch (_) { msg = null; } }
+  if (typeof msg !== 'string' || !msg.trim() || /^[{[]/.test(msg.trim())) msg = 'Não foi possível enviar o aviso. Tente de novo.';
+  return { msg: msg, contagens: contagens };
+}
+// Falha sem resposta HTTP da função (rede, tempo esgotado, relay): não há corpo para ler e o aviso pode ter saído.
+function _recadoSemResposta(e) {
+  if (e && (e.name === 'FunctionsFetchError' || e.name === 'FunctionsRelayError')) return true;
+  const ctx = e && e.context;
+  return !(ctx && typeof ctx.status === 'number');
+}
+async function enviarRecadoApp() {
+  const R = RECADO_APP;
+  if (!R.destino || R.enviando || R.travado || !state.usuario || state.usuario.perfil !== 'professor') return;
+  const t = document.getElementById('ra-titulo'), m = document.getElementById('ra-msg');
+  if (!t || !m) return;
+  const titulo = t.value.trim(), corpo = m.value.trim();
+  const nt = _recadoTam(titulo), nc = _recadoTam(corpo);
+  if (nt < 1 || nt > RECADO_TITULO_MAX || nc < 1 || nc > RECADO_CORPO_MAX) return;
+  R.enviando = true; _recadoMostrar('', false); _recadoAtualizar();
+  let texto, erro = false, travar = true;
+  try {
+    const r = await sb.functions.invoke('enviar-aviso', { body: { tipo: 'recado', titulo: titulo, corpo: corpo, destino: R.destino } });
+    const d = r && r.data;
+    if (r && r.error && _recadoSemResposta(r.error)) {
+      texto = 'Não foi possível confirmar o envio. Confira com um aluno antes de enviar de novo.'; erro = true;   // trava até editar o texto
+    } else if (r && r.error) {
+      const x = await _recadoErroServidor(r.error);
+      texto = x.msg; erro = true; travar = x.contagens;   // erro com contagens: o envio pode ter saído em parte, então só um texto novo libera o botão
+    } else if (d && typeof d === 'object' && typeof d.aparelhos === 'number') {
+      const al = Number(d.alunos) || 0, en = Number(d.entregues) || 0;
+      texto = d.aparelhos > 0
+        ? 'Enviado para ' + en + ' de ' + _recadoPlural(d.aparelhos, 'aparelho', 'aparelhos') + ' (' + _recadoPlural(al, 'aluno', 'alunos') + ').'
+        : 'Nenhum aluno deste grupo tem o app com avisos ligados.';
+    } else {
+      texto = 'Não foi possível confirmar o envio. Edite o texto para enviar de novo, se precisar.'; erro = true;
+    }
+  } catch (e) {
+    texto = 'Não foi possível confirmar o envio. Confira com um aluno antes de enviar de novo.'; erro = true;   // exceção sem resposta: o aviso pode ter saído, trava até editar
+  }
+  R.enviando = false; R.travado = travar;
+  if (RECADO_APP !== R) return;   // o formulário foi fechado ou reaberto durante o envio
+  _recadoMostrar(texto, erro);
+  _recadoAtualizar();
+}
 
 // Abre o modal de notificação via WhatsApp.
 // Sem argumento: pega TODOS os alunos aprovados (comportamento original).
@@ -24801,9 +25343,14 @@ async function gerarPDFProgresso(semanas, titulo) {
     : 'progresso_geral_' + new Date().toISOString().slice(0,10) + '.pdf';
   a.href = url;
   a.download = nomeFile;
+  if (RX_APP) {   // no app: cache do aparelho e folha de compartilhar
+    URL.revokeObjectURL(url);
+    await rxSalvarArquivo(blob, a.download);
+  } else {
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+  }
 }
 
 // Atalhos chamados pelos botões
@@ -25634,6 +26181,7 @@ function _renderResultadoEstudo(r) {
     + ACOMP.htmlAcoesResultado(ACOMP.ctxEstudo(r))
     + '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;"><button class="btn" onclick="renderHome()">Voltar ao Início</button>' + _htmlBotaoVoltarOrigem(r) + '</div>';
   try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+  if (RX_APP) RX_AVISOS.pedirSePreciso();
 }
 
 // ============================================================================

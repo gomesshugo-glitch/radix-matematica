@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>if(/\bRadixApp\//.test(navigator.userAgent)){document.documentElement.classList.add('rx-app');(function(){var m=document.querySelector('meta[name=viewport]');if(m&&!/maximum-scale/.test(m.content))m.content+=', maximum-scale=1';})();}</script>
 <title>Revisão Final ENEM 2026 · Radix Matemática</title>
 <style>
   /* =====================================================================
@@ -178,6 +179,7 @@
   body.embutido .top,body.embutido .bnav,body.embutido #aviso-login{display:none!important}
   body.embutido .wrap{max-width:100%;padding:16px}
   body.embutido footer{display:none}
+  html.rx-app .rx-so-site{display:none!important}
   /* (30/09/2026) na moldura o overlay cobre a moldura inteira: modal no topo, e o app rola até lá */
   body.embutido .overlay{align-items:flex-start;padding-top:24px}
   .layout{display:grid;grid-template-columns:1fr;gap:var(--sp-6);align-items:start}
@@ -669,6 +671,7 @@ const ACESSO = { modo: 'anon', status: 'anon', semanasMax: 0 };
    próprio cabeçalho, avisa a altura ao app e pede ao app para navegar quando o
    destino é fora do plano. Sem o parâmetro, nada disso acontece. */
 const EMBUTIDO = /[?&]embutido=1/.test(location.search) && window.parent !== window;
+const EMB_APP = EMBUTIDO && /\bRadixApp\//.test(navigator.userAgent);   // embutido no app: nada de window.open
 function _avisarAltura() {
   if (!EMBUTIDO) return;
   const alt = Math.ceil(document.documentElement.getBoundingClientRect().height) + 8;
@@ -767,9 +770,9 @@ const app = {
     if (mudou) this.salvarLocal();
   },
   htmlOferta() {
-    return '<div class="kpis kpis-2 my-a"><div class="kpi"><div class="v">' + OFERTA.precoPresencial + '</div><div class="l">Revisão presencial</div></div>' +
+    return '<div class="kpis kpis-2 my-a rx-so-site"><div class="kpi"><div class="v">' + OFERTA.precoPresencial + '</div><div class="l">Revisão presencial</div></div>' +
       '<div class="kpi"><div class="v">' + OFERTA.precoOnline + '</div><div class="l">Revisão online</div></div></div>' +
-      '<div class="acts"><button type="button" class="btn btn-pri" onclick="_pedirNavegacao(OFERTA.matricula)">Quero garantir minha vaga</button>' +
+      '<div class="acts rx-so-site"><button type="button" class="btn btn-pri" onclick="_pedirNavegacao(OFERTA.matricula)">Quero garantir minha vaga</button>' +
       '<button type="button" class="btn btn-ghost" onclick="window.open(OFERTA.zapUrl(), \'_blank\', \'noopener\')">Falar com o atendimento</button></div>';
   },
   bloqueada(n) {
@@ -784,15 +787,15 @@ const app = {
   htmlBannerAmostra() {
     if (ACESSO.modo !== 'amostra') return '';
     return '<div class="aviso amostra"><span><b>Modo degustação.</b> Esta é a Semana 1 do seu plano, como amostra. As semanas 2 a 7 fazem parte da Revisão Final.</span>' +
-      '<button type="button" class="btn btn-pri btn-sm" onclick="app.bloqueada(2)">Como garantir a vaga</button></div>';
+      '<button type="button" class="btn btn-pri btn-sm rx-so-site" onclick="app.bloqueada(2)">Como garantir a vaga</button></div>';
   },
   htmlAnon() {
     return '<div class="q-wrap"><span class="eyebrow">' + esc(CONFIG.PRODUTO) + ' · ' + esc(CONFIG.EDICAO) + '</span>' +
       '<h2>Seu plano das 7 semanas até a prova de Matemática</h2>' +
       '<p class="sub">Um roteiro montado a partir do seu ponto de partida, do seu tempo disponível e dos temas de maior incidência no ENEM: atividades dosadas por semana, mini-simulado no fim de cada uma e ajuste automático conforme o seu desempenho.</p>' +
-      '<p class="sub">O plano faz parte da Revisão Final do Radix. Entre com a sua conta para abrir o seu. Se ainda não é aluno, faça sua matrícula: o plano é liberado junto com o acesso.</p>' +
+      '<p class="sub">O plano faz parte da Revisão Final do Radix. Entre com a sua conta para abrir o seu. <span class="rx-so-site">Se ainda não é aluno, faça sua matrícula: o plano é liberado junto com o acesso.</span></p>' +
       '<div class="acts"><button type="button" class="btn btn-pri" onclick="location.href=\'/?voltar=revisao-final\'">Entrar no app</button>' +
-      '<button type="button" class="btn btn-sec" onclick="_pedirNavegacao(OFERTA.matricula)">Quero me matricular</button></div></div>';
+      '<button type="button" class="btn btn-sec rx-so-site" onclick="_pedirNavegacao(OFERTA.matricula)">Quero me matricular</button></div></div>';
   },
   htmlPronto() {
     const q = this.perfil || {}, logado = ACESSO.status !== 'anon';
@@ -809,8 +812,8 @@ const app = {
       '<div class="stat"><div class="v">' + (q.meta || '–') + '/45</div><div class="l">META</div></div>' +
       '<div class="stat"><div class="v">' + semana + 'h</div><div class="l">POR SEMANA</div></div>' +
       '<div class="stat neg"><div class="v">' + nDif + '</div><div class="l">COM DIFICULDADE</div></div></div>' +
-      '<p class="sub">O plano semana a semana, os mini-simulados e os recursos da plataforma fazem parte da Revisão Final e são liberados com a matrícula.</p>' +
-      '<p class="sub">' + texto + '</p>' +
+      '<p class="sub rx-so-site">O plano semana a semana, os mini-simulados e os recursos da plataforma fazem parte da Revisão Final e são liberados com a matrícula.</p>' +
+      '<p class="sub' + (logado ? '' : ' rx-so-site') + '">' + texto + '</p>' +
       this.htmlOferta() +
       '<div class="acts">' +
       (logado ? '' : '<button type="button" class="btn btn-sec" onclick="location.href=\'/?voltar=revisao-final\'">Já sou aluno: entrar</button>') +
@@ -820,8 +823,8 @@ const app = {
   htmlBloqueado() {
     const st = ACESSO.status;
     const titulo = st === 'expirado' ? 'Sua degustação terminou' : st === 'pendente' ? 'Seu cadastro está aguardando aprovação' : st === 'bloqueado' ? 'Acesso bloqueado' : 'Seu acesso ao plano não está liberado';
-    const texto = st === 'expirado' ? 'Você conheceu a Semana 1 do plano durante a degustação. Para ter as 7 semanas com a dose calculada para o seu perfil, garanta sua vaga na Revisão Final.'
-      : st === 'pendente' ? 'Assim que o professor aprovar o seu cadastro, o plano das 7 semanas fica disponível aqui. Se preferir não esperar, faça sua matrícula: o acesso é liberado com o pagamento.'
+    const texto = st === 'expirado' ? 'Você conheceu a Semana 1 do plano durante a degustação. <span class="rx-so-site">Para ter as 7 semanas com a dose calculada para o seu perfil, garanta sua vaga na Revisão Final.</span>'
+      : st === 'pendente' ? 'Assim que o professor aprovar o seu cadastro, o plano das 7 semanas fica disponível aqui. <span class="rx-so-site">Se preferir não esperar, faça sua matrícula: o acesso é liberado com o pagamento.</span>'
       : st === 'bloqueado' ? 'Fale com o atendimento do Radix para regularizar sua situação.'
       : 'Abra o app para ver a situação da sua conta.';
     return '<div class="q-wrap"><span class="eyebrow">' + esc(CONFIG.PRODUTO) + ' · ' + esc(CONFIG.EDICAO) + '</span><h2>' + titulo + '</h2><p class="sub">' + texto + '</p>' +
@@ -1114,7 +1117,7 @@ const app = {
     const qs = itens.filter(it => it.tipo === 'q' && it.questoes > 0 && !this.feito(it.key));
     if (!qs.length) return '';
     const total = qs.reduce((a, it) => a + it.questoes, 0);
-    return '<button type="button" class="btn btn-sec btn-sm dia-btn" onclick="app.abrirListaDoDia(' + n + ',' + dia + ')" title="Uma lista só com ' + qs.length + ' assunto' + (qs.length > 1 ? 's' : '') + ' deste dia">Abrir a lista do dia · ' + total + ' questões</button>';
+    return '<button type="button" class="btn btn-sec btn-sm dia-btn rx-so-site" onclick="app.abrirListaDoDia(' + n + ',' + dia + ')" title="Uma lista só com ' + qs.length + ' assunto' + (qs.length > 1 ? 's' : '') + ' deste dia">Abrir a lista do dia · ' + total + ' questões</button>';
   },
   abrirListaDoDia(n, dia) {
     const itens = this._itensDoDia(n, dia);
@@ -1136,7 +1139,7 @@ const app = {
       return;
     }
     const url = '/?aulas=' + encodeURIComponent(temaId);
-    let aba = null; try { aba = window.open(url, '_blank'); } catch (e) { aba = null; }
+    let aba = null; try { if (!EMB_APP) aba = window.open(url, '_blank'); } catch (e) { aba = null; }
     if (aba) { this.toast('ok', 'Abrindo em outra aba', 'Vídeo-aulas de ' + nome + '. Depois de assistir, marque a atividade como concluída.'); return; }
     if (!EMBUTIDO) { location.href = url; return; }
     try {
@@ -1155,7 +1158,7 @@ const app = {
     if (EMBUTIDO || ACESSO.modo === 'completo' || ACESSO.modo === 'amostra') {
       const url = '/?tema=' + encodeURIComponent(temaId) + (nivel ? '&nivel=' + encodeURIComponent(nivel) : '')
         + (dados ? '&rf=' + encodeURIComponent(dados.key) + '&n=' + dados.questoes + '&efv=' + dados.efv + '&sem=' + dados.semana : '');
-      let aba = null; try { aba = window.open(url, '_blank'); } catch (e) { aba = null; }
+      let aba = null; try { if (!EMB_APP) aba = window.open(url, '_blank'); } catch (e) { aba = null; }
       if (aba) {
         if (dados) this.toast('ok', 'Abrindo em outra aba', dados.questoes + ' questões de ' + nome + '. Ao encerrar, o resultado aparece aqui.');
         else this.toast('ok', 'Abrindo em outra aba', 'Banco filtrado em ' + nome + '.');
