@@ -6908,6 +6908,9 @@
     html.rx-app .mk-h1.id27-h1 span{font-size:23px;margin-top:4px}
     html.rx-app .mk-login-right{padding:30px 28px 28px;justify-content:flex-start}
   }
+  .btn-icon-mat.is-ocupado{position:relative;cursor:progress}
+  .btn-icon-mat.is-ocupado svg{visibility:hidden}
+  .btn-icon-mat.is-ocupado::after{content:"";position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:radix-spin .7s linear infinite}
   .deg-banner-acoes{display:flex;gap:8px;flex-wrap:wrap}
   .deg-banner a.btn,.status-card a.btn{text-decoration:none !important}
   .deg-banner a.btn-primary,.status-card a.btn-primary{color:#fff !important}
@@ -8739,7 +8742,8 @@ function rxAppTelaAtendimento() {
   rxAppTelaNoSite('O atendimento fica no site.', 'Este app é dos alunos. Para liberar testes e acompanhar pedidos, abra a plataforma no navegador.', 'rxSairConta()');
 }
 
-// Arquivos e links no app: gravar no cache do aparelho e abrir a folha de compartilhar; link externo no navegador do aparelho.
+// Arquivos e links no app: gravar no cache do aparelho e abrir no visualizador do aparelho (casca 0.3.0 em diante); sem ele, ou se ele recusar,
+// a folha de compartilhar. Link externo no navegador do aparelho.
 const RX_MSG_SALVAR = 'Não foi possível salvar o arquivo. Tente de novo.';
 function rxBlobParaBase64(blob) {   // FileReader: serve para arquivos de vários megabytes (sem espalhar o array inteiro em String.fromCharCode)
   return new Promise((resolve, reject) => {
@@ -8749,15 +8753,40 @@ function rxBlobParaBase64(blob) {   // FileReader: serve para arquivos de vário
     r.readAsDataURL(blob);
   });
 }
+function rxSistemaApp() { try { return window.Capacitor.getPlatform(); } catch (e) { return null; } }
+// Nome com que o arquivo é gravado no aparelho. iPhone: o nome legível, como veio. Android: o visualizador descobre o tipo do arquivo pelo nome
+// e só entende letras sem acento, números, ponto, hífen e sublinhado; lá o nome perde o acento e o resto vira "_".
+function rxNomeNoAparelho(nome) {
+  nome = String(nome);
+  if (rxSistemaApp() !== 'android') return nome;
+  const i = nome.lastIndexOf('.');
+  const base = i > 0 ? nome.slice(0, i) : nome, ext = i > 0 ? nome.slice(i).replace(/[^a-zA-Z0-9.]+/g, '') : '';
+  const limpo = base.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  return (limpo || 'arquivo') + ext;
+}
+// Abre o arquivo gravado no visualizador do aparelho (iPhone: pré-visualização com o botão de compartilhar; Android: o aplicativo de PDF).
+// Devolve false se a casca não tem o visualizador ou se ele recusou: quem chamou cai na folha de compartilhar. Se a resposta do aparelho
+// demorar, vale como aberto, para o botão de baixar não ficar preso. Nunca lança.
+async function rxAbrirNoAparelho(p, uri) {
+  try {
+    if (!p.FileViewer) return false;
+    // iPhone: o endereço como o aparelho devolveu (file://...). Android: caminho puro, sem file:// e sem %xx.
+    const caminho = rxSistemaApp() === 'android' ? decodeURIComponent(String(uri).replace(/^file:[/][/]/, '')) : uri;
+    const abrir = Promise.resolve(p.FileViewer.openDocumentFromLocalPath({ path: caminho })).then(() => true);
+    abrir.catch(() => {});   // recusa que chegar depois do limite não vira erro sem tratamento
+    return await Promise.race([abrir, new Promise((res) => setTimeout(() => res(true), 2500))]);
+  } catch (e) { console.warn('[app] abrir arquivo:', e); return false; }
+}
 // Só no app. Devolve true se o arquivo foi gravado (fechar a folha de compartilhar não é erro) e false se falhou, com o aviso na tela. Nunca lança.
 async function rxSalvarArquivo(blob, nome) {
   let gravado = false;
   try {
     const p = rxPonte();
     if (!p || !p.Filesystem || !p.Share) throw new Error('ponte indisponível');
-    const r = await p.Filesystem.writeFile({ path: nome, data: await rxBlobParaBase64(blob), directory: 'CACHE' });
+    const r = await p.Filesystem.writeFile({ path: rxNomeNoAparelho(nome), data: await rxBlobParaBase64(blob), directory: 'CACHE' });
     if (!r || !r.uri) throw new Error('o aparelho não devolveu o endereço do arquivo');
     gravado = true;
+    if (await rxAbrirNoAparelho(p, r.uri)) return true;
     await p.Share.share({ title: nome, url: r.uri });
     return true;
   } catch (e) {
@@ -8766,6 +8795,24 @@ async function rxSalvarArquivo(blob, nome) {
     try { SYNC_UI.avisar(RX_MSG_SALVAR); } catch (e2) { /* sem aviso, mas sem exceção */ }
     return false;
   }
+}
+// Site e app. Botão que prepara um arquivo: fica desligado e marcado como ocupado, e o texto da etapa vai só para o leitor de tela e a dica.
+// Nenhum texto entra no botão (ele pode ser só um ícone); rxBotaoLivre devolve o botão como era.
+function rxBotaoOcupado(btn, texto) {
+  try {
+    if (!btn || !btn.setAttribute) return;
+    if (!btn.hasAttribute('data-rx-dica')) btn.setAttribute('data-rx-dica', btn.getAttribute('title') || '');
+    btn.classList.add('is-ocupado'); btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true'); btn.setAttribute('aria-label', texto); btn.setAttribute('title', texto);
+  } catch (e) { /* o download segue sem o estado do botão */ }
+}
+function rxBotaoLivre(btn) {
+  try {
+    if (!btn || !btn.setAttribute) return;
+    btn.classList.remove('is-ocupado'); btn.disabled = false;
+    btn.removeAttribute('aria-busy'); btn.removeAttribute('aria-label');
+    if (btn.hasAttribute('data-rx-dica')) { const d = btn.getAttribute('data-rx-dica'); if (d) btn.setAttribute('title', d); else btn.removeAttribute('title'); btn.removeAttribute('data-rx-dica'); }
+  } catch (e) { /* nada a fazer */ }
 }
 // Só no app: o link abre no navegador do aparelho; sem a ponte, o window.open de sempre.
 function rxAbrirFora(url) {
@@ -13608,7 +13655,7 @@ async function gerarPDFQuestoesClassico(questoes, tituloLista, includeGabaritoEm
     // Preserva acentos e espaços; só remove os caracteres proibidos pelo Windows.
     const safeName = _safeFileName(tituloLista, 'Lista');
     a.download = safeName + '.pdf';
-    if (RX_APP) {   // no app: cache do aparelho e folha de compartilhar
+    if (RX_APP) {   // no app: cache do aparelho e visualizador (ou folha de compartilhar)
       URL.revokeObjectURL(url);
       await rxSalvarArquivo(blob, a.download);
     } else {
@@ -14160,7 +14207,7 @@ async function gerarPDFQuestoes(questoes, tituloLista, includeGabaritoEmpty) {
     const a = document.createElement('a');
     a.href = url;
     a.download = _safeFileName(tituloLista, 'Lista') + '.pdf';
-    if (RX_APP) {   // no app: cache do aparelho e folha de compartilhar
+    if (RX_APP) {   // no app: cache do aparelho e visualizador (ou folha de compartilhar)
       URL.revokeObjectURL(url);
       await rxSalvarArquivo(blob, a.download);
     } else {
@@ -19633,8 +19680,8 @@ function fecharPlayer() {
 // ===== Baixar PDF com marca d'água do aluno =====
 async function baixarPDFComMarcaDagua(matId) {
   // Capturar botão ANTES de qualquer await (evita perder o event.target)
-  const btn = event && event.target ? event.target : null;
-  const oldText = btn ? btn.textContent : '';
+  const rxAlvo = event && event.target ? event.target : null;
+  const btn = rxAlvo && rxAlvo.closest ? (rxAlvo.closest('button') || rxAlvo) : rxAlvo;   // o toque pode cair no desenho do ícone
 
   try {
     try { await carregarLib('pdflib'); } catch (e) { alert(e.message); return; }
@@ -19659,7 +19706,7 @@ async function baixarPDFComMarcaDagua(matId) {
     const cpfFmt = cpf.replace(/^(\d{3})(\d{3})(\d{3})(\d{2}).*/, '$1.$2.$3-$4');
     const nomeAluno = (perfil?.nome || state.usuario.nome || 'Aluno').toUpperCase();
 
-    if (btn) { btn.textContent = 'Carregando PDF...'; btn.disabled = true; }
+    rxBotaoOcupado(btn, 'Carregando PDF...');
 
     // Tentar via fetch padrão
     let pdfBytes;
@@ -19675,7 +19722,7 @@ async function baixarPDFComMarcaDagua(matId) {
       return;
     }
 
-    if (btn) btn.textContent = 'Adicionando marca d\'água...';
+    rxBotaoOcupado(btn, 'Adicionando marca d\'água...');
 
     const { PDFDocument, StandardFonts, rgb, degrees } = window.PDFLib;
     const pdfDoc = await PDFDocument.load(pdfBytes);
@@ -19698,16 +19745,15 @@ async function baixarPDFComMarcaDagua(matId) {
       });
     });
 
-    if (btn) btn.textContent = 'Gerando download...';
+    rxBotaoOcupado(btn, 'Gerando download...');
 
     const newBytes = await pdfDoc.save();
     const blob = new Blob([newBytes], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    const safeName = mat.titulo.replace(/[^a-zA-Z0-9_-]+/g,'_').substring(0, 50);
-    a.download = safeName + '_' + nomeAluno.replace(/\s+/g,'_') + '.pdf';
-    if (RX_APP) {   // no app: cache do aparelho e folha de compartilhar
+    a.download = _safeFileName(mat.titulo, 'Material') + ' - ' + _safeFileName(nomeAluno, 'Aluno') + '.pdf';   // nome legível: com acento e espaço
+    if (RX_APP) {   // no app: cache do aparelho e visualizador (ou folha de compartilhar)
       URL.revokeObjectURL(url);
       if (!(await rxSalvarArquivo(blob, a.download))) return;   // download que não saiu não é registrado
     } else {
@@ -19724,7 +19770,7 @@ async function baixarPDFComMarcaDagua(matId) {
     console.error('Erro completo:', e);
     alert('Erro ao baixar: ' + (e.message || e));
   } finally {
-    if (btn) { btn.textContent = oldText; btn.disabled = false; }
+    rxBotaoLivre(btn);
   }
 }
 
@@ -25343,7 +25389,7 @@ async function gerarPDFProgresso(semanas, titulo) {
     : 'progresso_geral_' + new Date().toISOString().slice(0,10) + '.pdf';
   a.href = url;
   a.download = nomeFile;
-  if (RX_APP) {   // no app: cache do aparelho e folha de compartilhar
+  if (RX_APP) {   // no app: cache do aparelho e visualizador (ou folha de compartilhar)
     URL.revokeObjectURL(url);
     await rxSalvarArquivo(blob, a.download);
   } else {
