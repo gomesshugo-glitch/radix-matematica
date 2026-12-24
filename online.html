@@ -5,7 +5,7 @@
 <script>if(/\bRadixApp\//.test(navigator.userAgent))location.replace('/')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radix Matemática Online 2027 · Curso de Matemática para o ENEM</title>
-<meta name="description" content="Curso online de Matemática para o ENEM 2027 com o Prof. Hugo Gomes. Vídeo-aulas, mais de 2.000 questões, simulado com nota TRI, caderno de erros e Revisão Final na plataforma Radix.">
+<meta name="description" content="Curso online de Matemática para o ENEM 2027 com o Prof. Hugo Gomes. Dois encontros por semana, material novo, mais de 2.000 questões, simulado com nota TRI e Revisão Final na plataforma Radix.">
 <link rel="canonical" href="https://app.radixmatematica.com.br/online">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -415,6 +415,34 @@ body.oferta-fora .so-fora{display:block}
 @media (min-width:960px){
   .oferta{grid-template-columns:1.08fr .92fr}
 }
+
+/* ====== novidades de 2027 ====== */
+.novs{display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px}
+.nov{background:var(--branco);border-radius:24px;padding:24px;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.nov .n{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;color:var(--azul-tx)}
+.nov h3{font-size:clamp(20px,2.1vw,24px);font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1.15;margin-top:8px}
+.nov p{font-size:15.5px;line-height:1.6;color:var(--text-2);margin-top:10px;text-wrap:pretty}
+.nov .ir{margin-top:auto;padding-top:16px}
+.nov .ir a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px;color:var(--azul-tx);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.nov .ir a:hover{text-decoration-thickness:2.5px}
+.nov.dest{background:var(--azul);background-image:repeating-radial-gradient(circle at 94% 12%,transparent 0 58px,var(--anel-azul) 58px 60px)}
+.nov.dest .n{color:#fff}
+.nov.dest h3,.nov.dest p{color:#fff}
+.nov.dest .duas{display:grid;gap:10px;margin-top:16px}
+/* fundo mais escuro que o azul: letra branca pequena passa de 4,5 de contraste */
+.nov.dest .duas div{background:rgba(10,20,64,.24);border-radius:16px;padding:14px 16px}
+.nov.dest .duas b{display:block;font-size:16px;font-weight:800;font-stretch:125%;letter-spacing:-.01em;color:#fff}
+.nov.dest .duas span{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:#fff}
+.livre{margin-top:16px;max-width:none}
+@media (min-width:560px){
+  .nov.dest .duas{grid-template-columns:1fr 1fr}
+}
+@media (min-width:960px){
+  .novs{grid-template-columns:repeat(3,1fr)}
+  .nov.dest{grid-column:1 / -1;padding:30px}
+  .nov.dest p{max-width:62ch}
+  .grid-tools{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
@@ -445,7 +473,7 @@ body.oferta-fora .so-fora{display:block}
         <span class="tag"><i></i>Curso online de Matemática · ENEM 2027</span>
         <h1><span class="t1">ponto <i>a</i> ponto,</span><span class="t2 ponto">até o seu sonho</span></h1>
         <p class="lead">A nota do ENEM se constrói ponto a ponto. O Radix mostra qual é o seu próximo.</p>
-        <p class="sub">Vídeo-aulas com o Prof. Hugo Gomes e uma plataforma que mostra o que estudar, onde você erra e qual seria a sua nota hoje. O ano inteiro, do básico à Revisão Final.</p>
+        <p class="sub">Em 2027 são dois encontros por semana com o Prof. Hugo Gomes. A aula elementar começa do zero e a aula principal aprofunda. A plataforma mostra o que estudar, onde você erra e qual seria a sua nota hoje.</p>
         <div class="oferta-hero so-venda">
           <span class="caixa promo" data-promo hidden>Black Friday · até <span data-promo-ate>30/11</span></span>
           <span class="de" data-promo hidden>de <s data-promo-de>R$ 647,00</s> por</span>
@@ -456,7 +484,7 @@ body.oferta-fora .so-fora{display:block}
         <div class="hero-actions">
           <a class="btn btn-primary" data-comprar href="https://checkout.lumenio.com.br/radix-matematica?itens=ef0b5f17-40f3-4d4b-b286-877e1905c899">Garantir minha vaga
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="#plataforma">Conhecer a plataforma</a>
+          <a class="btn btn-ghost" href="#novidades">Ver as novidades de 2027</a>
         </div>
         <p class="microcopy so-venda">A compra é feita no checkout da Lumen IO.</p>
       </div>
@@ -480,8 +508,44 @@ body.oferta-fora .so-fora{display:block}
     <div class="stats">
       <div class="stat"><b>2.000+</b><span>questões no banco</span></div>
       <div class="stat"><b>37</b><span>provas do ENEM no banco</span></div>
-      <div class="stat"><b>39</b><span>semanas de curso</span></div>
+      <div class="stat"><b>2</b><span>encontros por semana</span></div>
       <div class="stat"><b>17</b><span>aplicações do ENEM analisadas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== NOVIDADES 2027 ====== -->
+<section class="section" id="novidades" aria-labelledby="t-nov">
+  <div class="wrap">
+    <p class="eyebrow">Novidades de 2027</p>
+    <h2 id="t-nov">O que muda no Radix em 2027</h2>
+    <p class="lead">Em 2027 o Radix recebe a sua 18ª turma. São quatro novidades para quem vai estudar com a gente.</p>
+    <div class="novs">
+      <article class="nov dest">
+        <p class="n">NOVIDADE 01</p>
+        <h3>Dois encontros por semana</h3>
+        <p>As aulas elementares estão de volta. Toda semana o assunto passa por duas aulas, e você assiste ao que faz sentido para o seu nível.</p>
+        <div class="duas">
+          <div><b>Aula elementar</b><span>Começa do zero, como se você nunca tivesse estudado o assunto. Traz a história dele e o porquê de cada ideia.</span></div>
+          <div><b>Aula principal</b><span>Aprofunda o mesmo assunto. A gente estuda até onde o ENEM já foi e um pouco mais.</span></div>
+        </div>
+      </article>
+      <article class="nov">
+        <p class="n">NOVIDADE 02</p>
+        <h3>Material didático novo</h3>
+        <p>100% reformulado e 100% autoral. Cada semana tem a teoria, o mapa mental e 75 questões, 30 na aula elementar e 45 na aula principal.</p>
+        <p class="ir"><a href="/semana01">Baixar a amostra da semana 01 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </article>
+      <article class="nov">
+        <p class="n">NOVIDADE 03</p>
+        <h3>Resolução passo a passo</h3>
+        <p>Na plataforma, a resolução agora vem em passos. Antes de cada passo vem uma pergunta rápida, de duas opções. Ela mostra o que você já domina e o que precisa reforçar. Mais de 450 questões já estão assim.</p>
+      </article>
+      <article class="nov">
+        <p class="n">NOVIDADE 04</p>
+        <h3>A plataforma diz o seu próximo passo</h3>
+        <p>Você entra e vê o que fazer agora e o que está marcado para a sua semana. Cada semana estudada volta em quatro revisões, depois de 1, 7, 16 e 35 dias.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -537,10 +601,10 @@ body.oferta-fora .so-fora{display:block}
     <div class="tool on" id="p-banco" role="tabpanel" aria-labelledby="tab-banco">
       <div>
         <h3>Mais de 2.000 questões, filtradas do jeito que você precisa</h3>
-        <p class="why">São 37 provas do ENEM, de 2009 a 2026, mais Fuvest e questões do próprio Radix, organizadas por assunto e nível. Você escolhe o tema, resolve e vê a resolução comentada.</p>
+        <p class="why">São 37 provas do ENEM, de 2009 a 2026, mais Fuvest e questões do próprio Radix, organizadas por assunto e nível. Você escolhe o tema, resolve e vê a resolução.</p>
         <ul class="ck">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Filtro por assunto, prova, ano e dificuldade</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Resolução comentada passo a passo</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Resolução passo a passo, com uma pergunta antes de cada passo</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Monte suas próprias listas e baixe em PDF</li>
         </ul>
       </div>
@@ -675,9 +739,11 @@ body.oferta-fora .so-fora{display:block}
 
     <!-- Outras ferramentas -->
     <div class="grid-tools">
+      <div class="gt"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span><h3>Seu próximo passo</h3><p>Ao entrar, você vê o que fazer agora e o que está marcado para a sua semana.</p></div>
+      <div class="gt"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><h3>Revisões programadas</h3><p>Cada semana estudada volta em quatro revisões, depois de 1, 7, 16 e 35 dias.</p></div>
       <div class="gt"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Cronograma do ano</h3><p>Semana a semana, com a aula, o material e as questões de cada assunto.</p></div>
       <div class="gt"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><h3>Vídeo-aulas e PDFs</h3><p>Teoria e resolução de questões para rever quando quiser, no celular ou no computador.</p></div>
-      <div class="gt"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>Minhas listas</h3><p>Monte listas com as questões que escolher e imprima para resolver no papel.</p></div>
+      <div class="gt"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>Minhas listas</h3><p>Monte listas com as questões que escolher, resolva no papel e confira o gabarito na plataforma.</p></div>
       <div class="gt"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Professor de olho</h3><p>O Prof. Hugo acompanha pelo painel quem parou de estudar ou travou num assunto.</p></div>
     </div>
   </div>
@@ -688,22 +754,23 @@ body.oferta-fora .so-fora{display:block}
 <section class="section" id="curso" aria-labelledby="t-curso">
   <div class="wrap">
     <p class="eyebrow">O curso</p>
-    <h2 id="t-curso">Toda a Matemática do ENEM em cinco módulos</h2>
-    <p class="lead">Uma aula por semana, de fevereiro a novembro. Os conteúdos que sustentam os outros vêm primeiro; a Revisão Geral fecha o ano com os assuntos de maior peso.</p>
+    <h2 id="t-curso">Toda a Matemática do ENEM em 30 aulas</h2>
+    <p class="lead">As aulas vão do fim de janeiro a novembro. A base vem primeiro. Estatística e Geometria, que pesam muito na prova, ficam para o fim do ano, e a Revisão Final fecha o caminho.</p>
     <div class="mods">
-      <div class="mod"><p class="n">MÓDULO 01</p><h3>Aritmética e Proporção</h3><p>A base de quase metade da prova.</p>
-        <ul><li>Sistema métrico</li><li>4 operações</li><li>Lógica</li><li>Múltiplos e divisores</li><li>Razão e proporção</li><li>Porcentagem</li><li>Gráficos e tabelas</li></ul></div>
-      <div class="mod"><p class="n">MÓDULO 02</p><h3>Geometria</h3><p>Plana, espacial, analítica e trigonometria.</p>
-        <ul><li>Geometria plana</li><li>Trigonometria no triângulo</li><li>Geometria espacial</li><li>Geometria analítica</li></ul></div>
-      <div class="mod"><p class="n">MÓDULO 03</p><h3>Funções e Progressões</h3><p>Do 1º grau à matemática financeira.</p>
-        <ul><li>Conjuntos</li><li>Função do 1º e 2º grau</li><li>Potências e raízes</li><li>Exponencial e logaritmo</li><li>Funções trigonométricas</li><li>PA e PG</li><li>Financeira</li></ul></div>
-      <div class="mod"><p class="n">MÓDULO 04</p><h3>Estatística e Matrizes</h3><p>Contagem, chance e leitura de dados.</p>
-        <ul><li>Análise combinatória</li><li>Probabilidade</li><li>Estatística</li><li>Matrizes</li><li>Sistemas lineares</li></ul></div>
-      <div class="mod rev"><p class="n">MÓDULO 05</p><h3>Revisão Geral</h3><p>Sete semanas antes da prova, com plano personalizado na plataforma.</p>
-        <ul><li>4 assuntos + geometria por semana</li><li>Mini-simulado semanal</li><li>Retorno dos assuntos de maior peso</li></ul></div>
-      <div class="mod"><p class="n">AO LONGO DO ANO</p><h3>Simulados</h3><p>Provas oficiais com nota TRI e simulados da plataforma para medir a evolução.</p>
-        <ul><li>Nota na escala do ENEM</li><li>Relatório por questão</li></ul></div>
+      <div class="mod"><p class="n">AULAS 01 A 07</p><h3>Aritmética e Proporção</h3><p>A base de quase metade da prova.</p>
+        <ul><li>Sistema métrico e de numeração</li><li>4 operações</li><li>Lógica</li><li>Múltiplos e divisores</li><li>Razão e proporção</li><li>Porcentagem</li><li>Gráficos e tabelas</li></ul></div>
+      <div class="mod"><p class="n">AULAS 08 A 16</p><h3>Funções e Progressões</h3><p>Do 1º grau à matemática financeira.</p>
+        <ul><li>Conjuntos</li><li>Função do 1º e 2º grau</li><li>Potências e raízes</li><li>Exponencial e logaritmo</li><li>PA e PG</li><li>Financeira</li></ul></div>
+      <div class="mod"><p class="n">AULAS 17 A 20</p><h3>Trigonometria e Matrizes</h3><p>Do triângulo retângulo aos sistemas.</p>
+        <ul><li>Trigonometria no triângulo</li><li>Funções trigonométricas</li><li>Matrizes e determinantes</li><li>Sistemas lineares</li></ul></div>
+      <div class="mod"><p class="n">AULAS 21 A 25</p><h3>Contagem e Estatística</h3><p>Contagem, chance e leitura de dados.</p>
+        <ul><li>Análise combinatória</li><li>Probabilidade</li><li>Estatística</li></ul></div>
+      <div class="mod"><p class="n">AULAS 26 A 30</p><h3>Geometria</h3><p>Plana, espacial e analítica.</p>
+        <ul><li>Geometria plana</li><li>Geometria espacial</li><li>Geometria analítica</li></ul></div>
+      <div class="mod rev"><p class="n">ANTES DA PROVA</p><h3>Revisão Final</h3><p>Sete semanas, com plano personalizado na plataforma.</p>
+        <ul><li>Mini-simulado semanal</li><li>Retorno dos assuntos de maior peso</li><li>Incluída no curso</li></ul></div>
     </div>
+    <p class="inc-all livre">Ao longo do ano você faz provas oficiais do ENEM na plataforma e vê a nota na escala do ENEM, calculada pela TRI.</p>
   </div>
 </section>
 
@@ -713,11 +780,12 @@ body.oferta-fora .so-fora{display:block}
     <p class="eyebrow">Como é a semana</p>
     <h2 id="t-semana">A semana de quem estuda online</h2>
     <ol class="flow">
-      <li><h3>Aula do assunto</h3><p>Teoria direta e questões do ENEM resolvidas pelo professor, em vídeo-aula.</p></li>
-      <li><h3>Lista na plataforma</h3><p>As questões da semana ficam no app, com resolução comentada para conferir.</p></li>
-      <li><h3>Erros no caderno</h3><p>O que você errou fica registrado com o motivo, pronto para a revisão.</p></li>
-      <li><h3>Desempenho atualizado</h3><p>Seu acerto por assunto muda e o professor vê quem precisa de ajuda.</p></li>
+      <li><h3>Aula elementar</h3><p>O assunto começa do zero. Você vê a teoria com calma e resolve os 30 exercícios de aprendizagem.</p></li>
+      <li><h3>Aula principal</h3><p>O mesmo assunto, agora no nível da prova. São 45 questões de consolidação e aprofundamento.</p></li>
+      <li><h3>Plataforma</h3><p>Você confere o gabarito, vê a resolução passo a passo e o que errou vai para o caderno de erros com o motivo.</p></li>
+      <li><h3>Revisão e desempenho</h3><p>A semana volta nas revisões programadas, seu acerto por assunto se atualiza e o professor vê quem precisa de ajuda.</p></li>
     </ol>
+    <p class="inc-all livre">Você não é obrigado a assistir a tudo. Quem tem muita dificuldade faz as duas aulas. Quem já tem a base pode rever a aula elementar em velocidade 2x e focar na aula principal.</p>
   </div>
 </section>
 
@@ -733,8 +801,10 @@ body.oferta-fora .so-fora{display:block}
       <div>
         <p class="eyebrow">O professor</p>
         <h2 id="t-prof">Quem dá a aula também construiu a plataforma</h2>
-        <p class="lead">O Prof. Hugo Gomes fundou o Radix em Mossoró. Ele leva para a aula o que aprendeu analisando cada prova do ENEM e levou o mesmo cuidado para a plataforma. O banco, a nota TRI e o plano de revisão foram pensados por ele, para os alunos dele.</p>
+        <p class="lead">O Prof. Hugo Gomes fundou o Radix em Mossoró e faz a prova do ENEM desde 2009. Ele leva para a aula o que aprendeu analisando cada prova e levou o mesmo cuidado para a plataforma. O banco, a nota TRI e o plano de revisão foram pensados por ele, para os alunos dele.</p>
         <div class="facts">
+          <div><b>3</b><span>notas máximas em Matemática no ENEM, a do professor em 2020 e as de dois alunos em 2023 e 2024</span></div>
+          <div><b>18ª</b><span>turma do Radix em 2027</span></div>
           <div><b>60 mil</b><span>notas do ENEM 2025 usadas para conferir a nota TRI</span></div>
           <div><b>17</b><span>aplicações do ENEM analisadas questão a questão</span></div>
         </div>
@@ -765,8 +835,10 @@ body.oferta-fora .so-fora{display:block}
         </div>
         <p class="so-fora aviso-fora">A compra pelo site está indisponível agora. Fale com o atendimento pelo WhatsApp.</p>
         <ul class="ck">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Vídeo-aulas de teoria e resolução</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Estude no seu horário</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Aula online toda semana com o Prof. Hugo</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Teoria e resolução das questões em vídeo, no seu horário</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Material da semana em PDF, com 75 questões</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Plantões tira-dúvidas</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Acesso completo à plataforma</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Revisão Final incluída</li>
         </ul>
@@ -784,12 +856,12 @@ body.oferta-fora .so-fora{display:block}
         </div>
         <div class="depois">
           <h3>Prefere a turma presencial em Mossoró?</h3>
-          <p>A matrícula da turma presencial é feita no site do Radix Cursos. <span data-promo hidden>Black Friday até <span data-promo-ate>30/11</span>. Presencial em Mossoró + online, de R$ 2.800 por 10 mensalidades de R$ 196.</span></p>
+          <p>Na turma presencial, a aula principal é na sala, em Mossoró, e a aula elementar é online. A matrícula é feita no site do Radix Cursos. <span data-promo hidden>Black Friday até <span data-promo-ate>30/11</span>. Presencial em Mossoró + online, de R$ 2.800 por 10 mensalidades de R$ 196.</span></p>
           <a class="btn btn-ghost" href="https://radixcursos.com" target="_blank" rel="noopener">Ir para radixcursos.com</a>
         </div>
       </div>
     </div>
-    <p class="inc-all" style="max-width:980px">O curso inclui o banco com mais de 2.000 questões, simulados com nota TRI, caderno de erros, painel de desempenho, minhas listas e a Revisão Final personalizada.</p>
+    <p class="inc-all" style="max-width:980px">O curso inclui o banco com mais de 2.000 questões, resolução passo a passo, simulados com nota TRI, caderno de erros, painel de desempenho, minhas listas e a Revisão Final personalizada.</p>
   </div>
 </section>
 
@@ -806,9 +878,13 @@ body.oferta-fora .so-fora{display:block}
       <details><summary>O que acontece depois que eu pago?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <p>A confirmação aparece na tela e chega por e-mail. O Radix libera o seu acesso ao curso online. Se precisar de ajuda, fale com o atendimento pelo WhatsApp (84) 99813-1870.</p></details>
       <details><summary>O curso serve para quem tem muita dificuldade em Matemática?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Sim. O primeiro módulo começa pela base (operações, proporção, porcentagem), que é justamente o que mais cai. No banco, você filtra por nível e começa pelas questões básicas.</p></details>
+        <p>Sim. A aula elementar existe para isso. Ela começa do zero, como se você nunca tivesse estudado o assunto, e só depois a aula principal aprofunda. No banco, você filtra por nível e começa pelas questões básicas.</p></details>
       <details><summary>Já sei a base. Vale a pena?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Vale. O simulado com TRI mostra exatamente quais questões fáceis você ainda erra, que são as que mais derrubam a nota, e o painel de desempenho aponta os assuntos que estão custando pontos.</p></details>
+        <p>Vale. Você pode rever a aula elementar em velocidade 2x e focar na aula principal. O simulado com TRI mostra quais questões fáceis você ainda erra, que são as que mais derrubam a nota.</p></details>
+      <details><summary>Quando começam as aulas?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>No fim de janeiro de 2027, e vão até novembro. O calendário das aulas fica na plataforma.</p></details>
+      <details><summary>Posso conhecer o material antes de comprar?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Pode. A <a href="/semana01">amostra grátis da semana 01</a> traz a teoria completa da primeira aula, as primeiras questões e o mapa mental.</p></details>
       <details><summary>A plataforma funciona no celular?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <p>Funciona pelo navegador, no celular ou no computador, sem instalar nada.</p></details>
       <details><summary>A Revisão Final é cobrada à parte?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -824,7 +900,7 @@ body.oferta-fora .so-fora{display:block}
       <div class="final-copy">
         <p class="eyebrow">ENEM 2027</p>
         <h2 id="t-final" class="campanha">ponto a ponto, <span class="hl ponto">até o seu sonho</span></h2>
-        <p class="lead">Garanta sua vaga e comece 2027 com aula, banco de questões, nota TRI e um professor acompanhando de perto.</p>
+        <p class="lead">Garanta sua vaga e comece 2027 com dois encontros por semana, material novo, nota TRI e um professor acompanhando de perto.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" data-comprar href="https://checkout.lumenio.com.br/radix-matematica?itens=ef0b5f17-40f3-4d4b-b286-877e1905c899">Garantir minha vaga</a>
           <a class="btn btn-ghost" data-wa href="https://wa.me/5584998131870" target="_blank" rel="noopener">Falar no WhatsApp</a>
